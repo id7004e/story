@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>견적서에서 계약·잔금 정산까지 — 분쟁 막는 체크리스트 | QuoteCraft</title>
+  <meta name="description" content="견적서가 계약 근거가 되는 조건, 계약서에 꼭 넣어야 할 9개 조항, 착수금·중도금·잔금 지급 일정 패턴, 변경 요청 처리 방법과 미수금 3단계 대응 타임라인을 정리했습니다.">
+  <link rel="canonical" href="https://id7004e.github.io/story/quotecraft/guides/guide-quote-to-contract.html">
+  <meta name="theme-color" content="#1f3a5f">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="견적서에서 계약·잔금 정산까지 — 분쟁 막는 체크리스트">
+  <meta property="og:description" content="구두 승인을 계약 근거로 만드는 방법, 지급 일정 설계, 미수금 독촉 타임라인까지 실무 순서로 정리.">
+  <meta property="og:url" content="https://id7004e.github.io/story/quotecraft/guides/guide-quote-to-contract.html">
+  <meta property="og:site_name" content="QuoteCraft">
+  <meta name="twitter:card" content="summary">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5422876102529262" crossorigin="anonymous"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Cpath d='M20 15h24v34l-6-4-6 4-6-4-6 4z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-head">
+    <div class="site-head__inner">
+      <a class="brand" href="../index.html" aria-label="QuoteCraft 홈">
+        <span class="brand__mark" aria-hidden="true">Q</span>
+        <span class="brand__text">
+          <span class="brand__name">QuoteCraft</span>
+          <span class="brand__tag">한·영 견적서 &amp; 인보이스</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">견적서 도구</a>
+        <div class="nav-item">
+          <a class="nav-item__link" href="index.html" aria-haspopup="true">가이드 <span class="caret" aria-hidden="true">▾</span></a>
+          <div class="nav-sub">
+            <a href="guide-quote-basics.html">견적서 작성 기초</a>
+            <a href="guide-invoice-global.html">해외 인보이스</a>
+            <a href="guide-freelance-tax-kr.html">세금 계산 (3.3%·부가세)</a>
+            <a href="guide-quote-to-contract.html" aria-current="page">계약·잔금 정산</a>
+          </div>
+        </div>
+        <a href="../about.html">소개</a>
+        <a href="../terms.html">이용약관</a>
+        <a href="../privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="article" id="main">
+      <p class="crumb"><a href="../index.html">QuoteCraft</a> <span aria-hidden="true">›</span> <a href="index.html">가이드</a> <span aria-hidden="true">›</span> 계약·잔금 정산</p>
+
+      <h1>견적서에서 계약·잔금 정산까지 — 분쟁을 막는 체크리스트</h1>
+      <p class="lede">일이 잘못될 때 문제는 대개 두 곳에서 생깁니다. "이건 원래 포함이었죠"와 "다음 주에 드릴게요"입니다. 둘 다 견적서를 보낼 때 정해 둘 수 있는 것들이고, 프로젝트가 끝난 뒤에는 되돌릴 수 없습니다.</p>
+      <p class="meta-line">2026년 12월 16일 · 읽는 시간 약 9분 · QuoteCraft 편집팀</p>
+
+      <h2 id="becomes-contract">1. 견적서가 계약이 되는 순간</h2>
+      <p>서명이 없어도 계약은 성립합니다. 법에서 정한 형식이 없기 때문입니다. 문제는 <strong>성립</strong>이 아니라 <strong>내용을 증명하는 일</strong>입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>승인 형태별 증거력</caption>
+          <thead>
+            <tr><th scope="col">형태</th><th scope="col">증거력</th><th scope="col">보완 방법</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>서명·날인한 계약서</td><td>가장 강함</td><td>—</td></tr>
+            <tr><td>"위 조건으로 진행하겠습니다" 메일 회신</td><td>강함</td><td>견적서 전문을 메일에 포함해 발송</td></tr>
+            <tr><td>메신저 "네 진행해 주세요"</td><td>중간</td><td>대화 캡처 + 다음 메일에서 조건 재확인</td></tr>
+            <tr><td>구두 승인</td><td>약함</td><td>통화 후 "정리해서 메일 드립니다"로 문서화</td></tr>
+            <tr><td>아무 기록 없음</td><td>없음</td><td>작업 시작 전 반드시 문서 남기기</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--tip">
+        <strong>실무에서 가장 잘 먹히는 한 줄</strong>
+        <p>통화나 미팅이 끝나면 <strong>"오늘 정리한 내용입니다. 이대로 진행하면 되겠습니다"</strong> 메일을 보내고 <strong>"다르면 내일까지 알려 주세요"</strong>를 붙입니다. 답이 없으면 그 내용대로 진행된 것으로 다툴 여지가 크게 줄어듭니다.</p>
+      </div>
+
+      <h2 id="before">2. 계약 전에 확인할 7가지</h2>
+      <ul class="checklist">
+        <li>의뢰 회사의 정확한 법인명과 사업자등록번호를 받았는가</li>
+        <li>실제 의사 결정권자와 협의하고 있는가(담당자만 바라보고 있지 않은가)</li>
+        <li>대금 지급 프로세스(전자세금계산서, PO 발행, 결재선)를 확인했는가</li>
+        <li>일정의 기준이 되는 시작일(착수금 입금일)을 합의했는가</li>
+        <li>결과물의 사용 범위(2차 사용, 재판매, 해외 사용)를 정했는가</li>
+        <li>원본 파일(소스·디자인 파일) 전달 여부를 정했는가</li>
+        <li>중간에 담당자가 바뀌거나 프로젝트가 중단될 경우를 정했는가</li>
+      </ul>
+
+      <h2 id="clauses">3. 계약서에 반드시 넣을 9개 조항</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>조항별로 실제 쓰는 문장</caption>
+          <thead>
+            <tr><th scope="col">조항</th><th scope="col">넣을 문장 예시</th><th scope="col">막아 주는 상황</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>업무 범위</td><td>"을이 수행할 업무는 별첨 견적서의 포함 범위로 한정한다."</td><td>추가 요청을 무료로 요구</td></tr>
+            <tr><td>일정과 지연</td><td>"작업 기간은 착수금 입금일로부터 5주로 하며, 갑의 피드백 지연 기간은 제외한다."</td><td>피드백 지연을 내 책임으로 돌림</td></tr>
+            <tr><td>대금과 지급 일정</td><td>"계약 시 30%, 1차 시안 확정 시 40%, 납품 후 7일 이내 30%를 지급한다."</td><td>완료 후 무기한 대기</td></tr>
+            <tr><td>지연이자</td><td>"지급 기한을 넘긴 금액에 대해 연 12%의 지연이자를 가산한다."</td><td>독촉 근거 없음</td></tr>
+            <tr><td>수정 횟수</td><td>"수정은 2회까지 포함하며, 초과분은 회당 100,000원으로 한다."</td><td>무제한 수정</td></tr>
+            <tr><td>지식재산권</td><td>"잔금 완납 시 최종 결과물의 사용권을 갑에게 부여한다. 을은 포트폴리오로 활용할 수 있다."</td><td>미납 상태에서 결과물 사용</td></tr>
+            <tr><td>비밀유지</td><td>"양 당사자는 업무 중 알게 된 정보를 제3자에게 공개하지 않는다."</td><td>자료 유출 책임</td></tr>
+            <tr><td>해지·중단</td><td>"갑의 사정으로 중단 시 진행 분에 해당하는 대금을 정산한다."</td><td>중도 취소로 무보수</td></tr>
+            <tr><td>분쟁 해결</td><td>"분쟁은 을의 주소지 관할 법원에서 해결한다."</td><td>원거리 소송 부담</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--warn">
+        <strong>지식재산권 조항은 특히 확인하세요</strong>
+        <p>"결과물의 모든 권리를 갑에게 양도한다"만 적으면, 잔금을 못 받아도 클라이언트는 결과물을 쓸 수 있는 권리를 주장할 수 있습니다. <strong>"잔금 완납 시"</strong>를 조건으로 붙이는 것이 핵심입니다.</p>
+      </div>
+
+      <h2 id="schedule">4. 대금 지급 일정 세 가지 패턴</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>프로젝트 유형별 지급 일정</caption>
+          <thead>
+            <tr><th scope="col">패턴</th><th scope="col">비율</th><th scope="col">어울리는 작업</th><th scope="col">주의점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>3·4·3</td><td>착수 30 / 중간 40 / 잔금 30</td><td>기간이 긴 프로젝트(4주 이상)</td><td>중간 지급 기준을 "시안 확정"처럼 명확히</td></tr>
+            <tr><td>5·5</td><td>착수 50 / 납품 50</td><td>1~3주 단기 프로젝트</td><td>납품 정의(파일 전달 시점)를 문서화</td></tr>
+            <tr><td>월 정액</td><td>매월 1일 선불</td><td>유지보수·콘텐츠 정기 작업</td><td>월 중 해지 시 정산 규칙 필요</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>잔금을 늦추는 가장 흔한 원인, "납품의 정의"</h3>
+      <p>클라이언트는 "납품이 끝났다"고 생각하지 않고, 나는 "끝났다"고 생각합니다. 계약서에 <strong>납품의 기준</strong>을 적어 두세요.</p>
+      <div class="example">
+        <p class="example__title">납품 정의 문장 예</p>
+        <pre>"납품은 최종 결과물의 디자인 원본(또는 운영 서버 반영 완료)과 사용 안내 문서를
+전달한 시점으로 하며, 갑은 전달일로부터 7일 이내에 검수 결과를 회신한다.
+7일 내 이의가 없으면 검수가 완료된 것으로 본다."</pre>
+      </div>
+
+      <h2 id="change">5. 진행 중 변경 요청은 '변경 견적서'로 처리</h2>
+      <p>프로젝트 도중 "이것도 추가해 주세요"는 반드시 옵니다. 이때 두 가지 중 하나를 고릅니다.</p>
+      <ol>
+        <li><strong>범위 안</strong>이면: 무료로 처리하고, 무엇을 대신 조정했는지(예: 다른 페이지 1종 축소) 기록합니다.</li>
+        <li><strong>범위 밖</strong>이면: <strong>변경 견적서(Change Order)</strong>를 발행합니다. 금액·일정 변화를 한 장으로 정리하고 승인을 받습니다.</li>
+      </ol>
+      <div class="example">
+        <p class="example__title">변경 견적서 예</p>
+        <pre>변경 견적서 (Change Order #1) — Q-20261216-01에 대한 변경
+
+· 요청 내용: 예약 페이지 1종 추가, 다국어(영문) 전환 기능 추가
+· 추가 금액: 450,000원 (부가세 별도)
+· 일정 영향: 납기 2주 연장 (2027-02-13 → 2027-02-27)
+· 기존 견적 총액: 3,432,000원 → 변경 후 총액: 3,927,000원
+
+위 내용으로 진행하는 것에 동의하시면 회신 부탁드립니다.
+회신일을 기준으로 일정을 다시 잡겠습니다.</pre>
+      </div>
+
+      <h2 id="collection">6. 잔금 정산 — 3단계 타임라인</h2>
+      <p>연체는 대부분 "잊어서"가 아니라 "우선순위가 밀려서" 생깁니다. 감정 없이, 일정대로, 기록을 남기며 진행하는 것이 가장 빠릅니다.</p>
+      <ul class="steps">
+        <li>
+          <strong>D-day: 인보이스 발송 + 확인 요청</strong>
+          <p>납품 당일 인보이스와 결과물을 함께 보냅니다. "인보이스가 회계팀에 전달되었는지" 확인을 요청하세요. 이 한 줄이 이후 독촉의 기준점이 됩니다.</p>
+        </li>
+        <li>
+          <strong>D+1 ~ D+3: 입금 확인 메일</strong>
+          <p>"기한은 12월 23일입니다. 입금 예정일을 알려 주시면 일정에 반영하겠습니다." 날짜를 묻는 형태가 가장 효과적입니다.</p>
+        </li>
+        <li>
+          <strong>D+7: 담당자 → 결재권자로 확장</strong>
+          <p>"담당자님께 두 번 요청드렸으나 확인이 어려워 결재권자분께 함께 보냅니다." 이 단계에서 대부분 해결됩니다.</p>
+        </li>
+        <li>
+          <strong>D+15: 내용증명</strong>
+          <p>계약서·견적서·납품 기록·독촉 내역을 붙여 내용증명을 보냅니다. 우체국에서 발송되며 비용은 5천 원 안팎입니다. 법적 효력보다 <strong>기록</strong>이 목적입니다.</p>
+        </li>
+        <li>
+          <strong>D+30 이후: 지급명령 신청</strong>
+          <p>금액이 확실하고 다툼이 없으면 법원의 지급명령(독촉절차)을 이용할 수 있습니다. 인지액은 청구 금액에 따라 달라지며, 소액사건은 절차가 비교적 간단합니다. 금액이 크면 변호사 상담을 권합니다.</p>
+        </li>
+      </ul>
+      <div class="callout callout--info">
+        <strong>독촉 메일의 톤</strong>
+        <p>감정적인 표현은 역효과입니다. 사실(금액·기한·경과일)과 요청(입금 예정일)만 적으세요. 나중에 법적 절차로 갈 때 이 메일들이 그대로 증거가 됩니다.</p>
+      </div>
+
+      <h2 id="scenarios">7. 실제로 자주 생기는 3가지 상황</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>상황별 대응</caption>
+          <thead>
+            <tr><th scope="col">상황</th><th scope="col">증상</th><th scope="col">대응</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>무한 피드백</td><td>"조금만 더 다듬어 주세요"가 5회 이상</td><td>수정 횟수 초과분을 변경 견적서로 발행. 다음 단계 진행 조건을 명시</td></tr>
+            <tr><td>담당자 교체</td><td>새 담당자가 "이건 요청한 적 없다"</td><td>기존 승인 메일·견적서·회의록을 정리해 한 번에 전달</td></tr>
+            <tr><td>잔금 지연</td><td>"결재가 아직" 3주째</td><td>결재권자 참조 + 입금 예정일 요구 → 내용증명</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="closing">8. 프로젝트 종료 체크리스트</h2>
+      <ul class="checklist checklist--checked">
+        <li>최종 결과물 전달 완료(파일·권한·계정 이관)</li>
+        <li>납품 확인 메일 발송 및 회신 확보</li>
+        <li>인보이스 발행, 입금 기한 명시</li>
+        <li>세금계산서 발행(사업자인 경우, 공급 시기 확인)</li>
+        <li>잔금 입금 확인 및 입금 내역 보관</li>
+        <li>유지보수 범위·기간 안내(하자 보수 기간 명시)</li>
+        <li>포트폴리오 사용 동의 확인</li>
+        <li>다음 프로젝트 제안 메일 발송(종료 후 2주 내)</li>
+      </ul>
+
+      <h2 id="faq">9. 자주 묻는 질문</h2>
+      <div class="faq">
+        <details open>
+          <summary>계약서 없이 견적서만으로도 괜찮나요?</summary>
+          <div>
+            <p>금액이 작고 기간이 짧으면 견적서 + 승인 메일로 충분한 경우가 많습니다. 다만 ① 지급 일정, ② 수정 횟수, ③ 결과물 권리 귀속, ④ 중단 시 정산 네 가지가 견적서에 없으면 나중에 다툴 근거가 없습니다. 이 네 가지는 견적서 비고란에라도 꼭 넣으세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>착수금을 요구하면 일을 놓칠까 봐 걱정됩니다.</summary>
+          <div>
+            <p>착수금을 거부하는 클라이언트는 대금 지급 이력에도 문제가 있는 경우가 적지 않습니다. 부담을 줄이는 방법은 비율을 낮추는 것입니다. 30%가 부담스러우면 10~20%라도 받으세요. "예약금"이라는 표현을 쓰면 거부감이 줄어듭니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>세금계산서는 언제 발행하나요?</summary>
+          <div>
+            <p>용역 공급이 완료된 시점(납품·검수 완료)이 원칙입니다. 선불을 받았다면 대가를 받은 시점에 발행하는 경우도 있으므로, 거래 형태에 따라 세무사에게 확인하는 것이 안전합니다. 견적서와 세금계산서 금액이 다르면 정정 사유를 남기세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>내용증명을 보내면 관계가 끝나나요?</summary>
+          <div>
+            <p>대부분의 클라이언트는 내용증명 단계에서 입금합니다. 관계를 유지하고 싶다면 발송 전에 "이번 주까지 입금이 확인되지 않으면 절차상 내용증명을 보내야 한다"고 먼저 알리세요. 예고된 절차는 관계를 덜 상하게 합니다.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="cta">
+        <h2>조건이 정리된 견적서 한 장으로 시작하세요</h2>
+        <p>범위·수정 횟수·지급 일정을 비고란에 적어 두면, 그 견적서가 곧 계약의 기준이 됩니다. QuoteCraft에서 비고 문구 템플릿을 그대로 불러올 수 있습니다.</p>
+        <a class="btn" href="../index.html">견적서 만들기 →</a>
+        <a class="btn btn--ghost" href="guide-quote-basics.html">견적서 기초 가이드</a>
+      </div>
+
+      <h2 id="related">함께 읽으면 좋은 글</h2>
+      <ul class="cards">
+        <li><a href="guide-quote-basics.html"><strong>견적서 작성 기초</strong><span>필수 12항목, 단가 계산식, 수정 요청 방지 문구.</span></a></li>
+        <li><a href="guide-freelance-tax-kr.html"><strong>3.3% 원천징수 vs 부가세</strong><span>세금계산서와 입금액 계산.</span></a></li>
+        <li><a href="guide-invoice-global.html"><strong>해외 인보이스</strong><span>Net 30과 미수금 독촉 영문 템플릿.</span></a></li>
+      </ul>
+    </main>
+
+    <aside class="toc" aria-label="목차">
+      <p class="toc__title">이 페이지</p>
+      <ol>
+        <li><a href="#becomes-contract">1. 견적서가 계약이 될 때</a></li>
+        <li><a href="#before">2. 계약 전 확인 7가지</a></li>
+        <li><a href="#clauses">3. 필수 9개 조항</a></li>
+        <li><a href="#schedule">4. 지급 일정 패턴</a></li>
+        <li><a href="#change">5. 변경 견적서</a></li>
+        <li><a href="#collection">6. 잔금 3단계 타임라인</a></li>
+        <li><a href="#scenarios">7. 상황별 대응</a></li>
+        <li><a href="#closing">8. 종료 체크리스트</a></li>
+        <li><a href="#faq">9. FAQ</a></li>
+      </ol>
+      <p class="toc__foot">무료 도구 · <a href="../index.html">견적서 만들기</a></p>
+    </aside>
+  </div>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div>
+        <p class="site-foot__brand">QuoteCraft</p>
+        <p>프리랜서·1인 사업자를 위한 무료 견적서·인보이스 생성기.<br>회원가입 없이 브라우저에서만 동작하며, 입력한 내용은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div>
+        <p class="site-foot__title">도구</p>
+        <ul>
+          <li><a href="../index.html">견적서 만들기</a></li>
+          <li><a href="../index.html">영문 인보이스</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-foot__title">가이드</p>
+        <ul>
+          <li><a href="guide-quote-basics.html">견적서 작성 기초</a></li>
+          <li><a href="guide-invoice-global.html">해외 인보이스</a></li>
+          <li><a href="guide-freelance-tax-kr.html">세금 계산</a></li>
+          <li><a href="guide-quote-to-contract.html">계약·잔금 정산</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-foot__title">사이트</p>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="mailto:id7004e@gmail.com">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-foot__legal">© 2026 QuoteCraft · 문의 id7004e@gmail.com · 이 사이트가 만드는 견적서·인보이스는 거래 참고 자료이며, 세금계산서 발행 기능은 없습니다. 세무·법률 판단은 전문가에게 확인하세요.</p>
+  </footer>
+</body>
+</html>

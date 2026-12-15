@@ -665,6 +665,40 @@ input::placeholder, textarea::placeholder { color: #a2acb8; }
 .form-foot { font-size: 10.5px; color: var(--muted); line-height: 1.5; padding: 0 4px; }
 .form-foot p { margin: 0 0 4px; }
 .form-foot a { color: var(--navy); }
+.form-foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 6px 0 6px;
+  padding: 7px 0 0;
+  border-top: 1px dashed var(--line);
+}
+.form-foot__links a { font-size: 10.5px; color: #55616f; text-decoration: none; }
+.form-foot__links a:hover { color: var(--navy); text-decoration: underline; }
+.form-foot__copy { margin: 0; font-size: 10px; color: #93a0ae; }
+
+/* ---------------- 사이트 내비게이션 바 (index.html) ---------------- */
+.nav-bar {
+  flex: 0 0 auto;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 0 20px;
+  overflow-x: auto;
+  z-index: 4;
+}
+.nav-bar .site-nav {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3px 0 4px;
+  font-size: 12.5px;
+}
+.nav-bar .site-nav > a,
+.nav-bar .nav-item__link { padding: 4px 9px; }
+.nav-bar .nav-sub { top: calc(100% + 2px); }
+@media (max-width: 700px) {
+  .nav-bar { padding: 0 12px; }
+  .nav-bar .site-nav { font-size: 12.5px; width: max-content; }
+}
 
 /* ---------------- 다이얼로그 / 토스트 ---------------- */
 .dialog {
@@ -804,8 +838,9 @@ input::placeholder, textarea::placeholder { color: #a2acb8; }
     padding: 0 !important;
   }
   .app { display: block; height: auto !important; }
-  .app-header, .mobile-tabs, .form-panel, .preview-bar, .warnings,
+  .app-header, .mobile-tabs, .nav-bar, .form-panel, .preview-bar, .warnings,
   .preview-foot, .toast, .dialog, .upsell, .pro-teaser { display: none !important; }
+  ins.adsbygoogle, .adsbygoogle, .site-nav, .site-foot, .nav-bar { display: none !important; }
   .app-main { display: block; height: auto !important; }
   .preview-panel {
     display: block !important;

@@ -6,17 +6,22 @@
   <title>QuoteCraft — 무료 견적서·인보이스 생성기 (한국어/영문 PDF)</title>
   <meta name="description" content="프리랜서·1인 사업자를 위한 무료 견적서·인보이스 생성기. 한국어 견적서와 영문 인보이스를 입력 즉시 A4 미리보기로 완성하고 PDF로 저장하세요. 회원가입·서버 없이 브라우저에서 바로.">
   <meta name="theme-color" content="#1f3a5f">
+  <link rel="canonical" href="https://id7004e.github.io/story/quotecraft/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="QuoteCraft — 한·영 견적서·인보이스, 1분 만에 무료로">
   <meta property="og:description" content="입력하면 바로 A4 견적서·인보이스가 완성됩니다. 부가세·할인 자동 계산, 한글 금액 병기, PDF 저장까지 무료.">
   <meta property="og:url" content="https://id7004e.github.io/story/quotecraft/">
   <meta name="twitter:card" content="summary">
+  <meta property="og:site_name" content="QuoteCraft">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5422876102529262" crossorigin="anonymous"></script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Cpath d='M20 15h24v34l-6-4-6 4-6-4-6 4z' fill='%23ffffff'/%3E%3Cpath d='M26 25h12M26 31h12M26 37h8' stroke='%231f3a5f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
   <div class="app" id="app" data-tab="input">
     <header class="app-header">
+      <h1 class="sr-only">QuoteCraft — 무료 견적서·인보이스 생성기 (한국어/영문 PDF)</h1>
       <a class="brand" href="./" aria-label="QuoteCraft 홈">
         <span class="brand__mark" aria-hidden="true">Q</span>
         <span class="brand__text">
@@ -41,6 +46,24 @@
         </button>
       </div>
     </header>
+
+    <div class="nav-bar">
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="index.html" aria-current="page">견적서 도구</a>
+        <div class="nav-item">
+          <a class="nav-item__link" href="guides/index.html" aria-haspopup="true">가이드 <span class="caret" aria-hidden="true">▾</span></a>
+          <div class="nav-sub">
+            <a href="guides/guide-quote-basics.html">견적서 작성 기초</a>
+            <a href="guides/guide-invoice-global.html">해외 인보이스</a>
+            <a href="guides/guide-freelance-tax-kr.html">세금 계산 (3.3%·부가세)</a>
+            <a href="guides/guide-quote-to-contract.html">계약·잔금 정산</a>
+          </div>
+        </div>
+        <a href="about.html">소개</a>
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보</a>
+      </nav>
+    </div>
 
     <nav class="mobile-tabs" aria-label="화면 전환">
       <button type="button" class="mobile-tabs__btn is-active" data-tab="input">입력</button>
@@ -264,7 +287,19 @@
 
         <footer class="form-foot">
           <p>QuoteCraft는 회원가입·서버 없이 브라우저에서만 동작합니다. 입력한 내용은 이 기기의 저장소에만 보관되며 서버로 전송되지 않습니다.</p>
-          <p>만든 문서는 견적·인보이스 참고 자료이며, 세금계산서 발행 기능은 없습니다. <a href="privacy.html">개인정보처리방침</a></p>
+          <p>만든 문서는 견적·인보이스 참고 자료이며, 세금계산서 발행 기능은 없습니다.</p>
+          <nav class="form-foot__links" aria-label="사이트 안내">
+            <a href="guides/index.html">가이드</a>
+            <a href="guides/guide-quote-basics.html">견적서 작성법</a>
+            <a href="guides/guide-invoice-global.html">영문 인보이스</a>
+            <a href="guides/guide-freelance-tax-kr.html">세금 계산</a>
+            <a href="guides/guide-quote-to-contract.html">계약·잔금</a>
+            <a href="about.html">소개</a>
+            <a href="terms.html">이용약관</a>
+            <a href="privacy.html">개인정보처리방침</a>
+            <a href="mailto:id7004e@gmail.com">문의</a>
+          </nav>
+          <p class="form-foot__copy">© 2026 QuoteCraft · 문의 id7004e@gmail.com</p>
         </footer>
       </section>
 
