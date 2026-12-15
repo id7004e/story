@@ -305,13 +305,13 @@ tfoot td { background: #f8fafc; font-weight: 700; }
   background: #fff;
 }
 .callout > :last-child { margin-bottom: 0; }
-.callout strong:first-child { display: block; margin-bottom: 4px; font-size: 13.5px; }
+.callout > strong:first-child { display: block; margin-bottom: 4px; font-size: 13.5px; }
 .callout--warn { background: #fff8ec; border-color: #f0dcbf; }
-.callout--warn strong:first-child { color: var(--warn); }
+.callout--warn > strong:first-child { color: var(--warn); }
 .callout--tip { background: #eff7f2; border-color: #cfe7da; }
-.callout--tip strong:first-child { color: var(--ok); }
+.callout--tip > strong:first-child { color: var(--ok); }
 .callout--info { background: var(--navy-soft); border-color: #cfdcec; }
-.callout--info strong:first-child { color: var(--navy); }
+.callout--info > strong:first-child { color: var(--navy); }
 
 /* 체크리스트 */
 .checklist {
