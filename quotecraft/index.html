@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QuoteCraft — 무료 견적서·인보이스 생성기 (한국어/영문 PDF)</title>
+  <meta name="description" content="프리랜서·1인 사업자를 위한 무료 견적서·인보이스 생성기. 한국어 견적서와 영문 인보이스를 입력 즉시 A4 미리보기로 완성하고 PDF로 저장하세요. 회원가입·서버 없이 브라우저에서 바로.">
+  <meta name="theme-color" content="#1f3a5f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="QuoteCraft — 한·영 견적서·인보이스, 1분 만에 무료로">
+  <meta property="og:description" content="입력하면 바로 A4 견적서·인보이스가 완성됩니다. 부가세·할인 자동 계산, 한글 금액 병기, PDF 저장까지 무료.">
+  <meta property="og:url" content="https://id7004e.github.io/story/quotecraft/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Cpath d='M20 15h24v34l-6-4-6 4-6-4-6 4z' fill='%23ffffff'/%3E%3Cpath d='M26 25h12M26 31h12M26 37h8' stroke='%231f3a5f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app" id="app" data-tab="input">
+    <header class="app-header">
+      <a class="brand" href="./" aria-label="QuoteCraft 홈">
+        <span class="brand__mark" aria-hidden="true">Q</span>
+        <span class="brand__text">
+          <span class="brand__name">QuoteCraft</span>
+          <span class="brand__tag">한·영 견적서 &amp; 인보이스</span>
+        </span>
+      </a>
+
+      <div class="mode-switch" role="group" aria-label="문서 종류 선택">
+        <button type="button" class="mode-switch__btn is-active" data-mode="quote" aria-pressed="true">
+          <span aria-hidden="true">🇰🇷</span> 견적서
+        </button>
+        <button type="button" class="mode-switch__btn" data-mode="invoice" aria-pressed="false">
+          <span aria-hidden="true">🌐</span> Invoice
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <span class="save-flag" id="save-flag" aria-live="polite"></span>
+        <button type="button" class="btn btn--primary btn--print" id="btn-print">
+          <span aria-hidden="true">🖨</span> PDF 저장 / 인쇄
+        </button>
+      </div>
+    </header>
+
+    <nav class="mobile-tabs" aria-label="화면 전환">
+      <button type="button" class="mobile-tabs__btn is-active" data-tab="input">입력</button>
+      <button type="button" class="mobile-tabs__btn" data-tab="preview">미리보기</button>
+    </nav>
+
+    <main class="app-main">
+      <section class="form-panel" id="form-panel" aria-label="문서 입력 폼">
+
+        <div class="panel-block panel-block--tools">
+          <p class="panel-block__label">샘플로 시작하기</p>
+          <div class="sample-row" id="sample-row"></div>
+          <div class="tool-row">
+            <button type="button" class="btn btn--ghost" id="btn-new">＋ 새 문서</button>
+            <button type="button" class="btn btn--ghost" id="btn-draft-save">임시저장</button>
+            <button type="button" class="btn btn--ghost" id="btn-draft-open">불러오기</button>
+            <button type="button" class="btn btn--ghost" id="btn-export">JSON 내보내기</button>
+            <button type="button" class="btn btn--ghost" id="btn-import">JSON 가져오기</button>
+            <input type="file" id="file-import" accept="application/json,.json" hidden>
+          </div>
+        </div>
+
+        <fieldset class="panel-block">
+          <legend>문서 정보</legend>
+          <div class="grid grid--2">
+            <label class="field">
+              <span class="field__label" id="label-docno">문서번호</span>
+              <input type="text" data-path="meta.docNo" placeholder="Q-20261215-01" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field__label">통화</span>
+              <select data-path="meta.currency">
+                <option value="KRW">KRW — 원 (₩)</option>
+                <option value="USD">USD — 달러 ($)</option>
+                <option value="EUR">EUR — 유로 (€)</option>
+                <option value="JPY">JPY — 엔 (¥)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label" id="label-issue">발행일</span>
+              <input type="date" data-path="meta.issueDate">
+            </label>
+            <label class="field">
+              <span class="field__label" id="label-due">유효기간 / 납기일</span>
+              <input type="date" data-path="meta.dueDate">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel-block">
+          <legend>공급자 (내 정보)</legend>
+          <div class="grid grid--2">
+            <label class="field field--wide">
+              <span class="field__label">상호</span>
+              <input type="text" data-path="supplier.name" placeholder="스튜디오 하늘" autocomplete="organization">
+            </label>
+            <label class="field">
+              <span class="field__label">사업자등록번호</span>
+              <input type="text" data-path="supplier.bizNo" placeholder="214-88-01234" inputmode="numeric" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field__label">대표자</span>
+              <input type="text" data-path="supplier.ceo" placeholder="김하늘" autocomplete="name">
+            </label>
+            <label class="field field--wide">
+              <span class="field__label">주소</span>
+              <input type="text" data-path="supplier.address" placeholder="서울시 마포구 양화로 45, 3층" autocomplete="street-address">
+            </label>
+            <label class="field">
+              <span class="field__label">연락처</span>
+              <input type="tel" data-path="supplier.contact" placeholder="010-2345-6789" autocomplete="tel">
+            </label>
+            <label class="field">
+              <span class="field__label">이메일</span>
+              <input type="email" data-path="supplier.email" placeholder="hello@example.com" autocomplete="email">
+            </label>
+            <label class="field field--wide">
+              <span class="field__label">입금 계좌 / 결제 수단</span>
+              <input type="text" data-path="supplierAccount" placeholder="국민은행 123-456-789012 (예금주: 김하늘)">
+            </label>
+          </div>
+          <div class="inline-actions">
+            <button type="button" class="btn btn--small" id="btn-profile-save">내 정보 저장</button>
+            <button type="button" class="btn btn--small btn--ghost" id="btn-profile-load">불러오기</button>
+            <span class="hint">이 브라우저에만 저장되며 서버로 전송되지 않습니다.</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel-block">
+          <legend>공급받는자 (고객)</legend>
+          <div class="grid grid--2">
+            <label class="field field--wide">
+              <span class="field__label">상호 / 담당자</span>
+              <input type="text" data-path="client.name" placeholder="주식회사 모닝브루" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field__label">사업자등록번호</span>
+              <input type="text" data-path="client.bizNo" placeholder="123-45-67890" inputmode="numeric" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field__label">대표자</span>
+              <input type="text" data-path="client.ceo" placeholder="박준영" autocomplete="off">
+            </label>
+            <label class="field field--wide">
+              <span class="field__label">주소</span>
+              <input type="text" data-path="client.address" placeholder="서울시 성동구 성수이로 12" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field__label">연락처</span>
+              <input type="tel" data-path="client.contact" placeholder="02-1234-5678" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field__label">이메일</span>
+              <input type="email" data-path="client.email" placeholder="project@example.com" autocomplete="off">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel-block">
+          <legend>품목</legend>
+          <div class="items-editor">
+            <table class="items-editor__table">
+              <thead>
+                <tr>
+                  <th scope="col">품목</th>
+                  <th scope="col">규격</th>
+                  <th scope="col">수량</th>
+                  <th scope="col">단가</th>
+                  <th scope="col">금액</th>
+                  <th scope="col"><span class="sr-only">삭제</span></th>
+                </tr>
+              </thead>
+              <tbody id="items-body"></tbody>
+            </table>
+          </div>
+          <div class="inline-actions">
+            <button type="button" class="btn btn--small" id="btn-add-item">＋ 품목 추가</button>
+            <span class="hint" id="item-hint">품목명·수량·단가를 입력하면 합계가 자동 계산됩니다.</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel-block">
+          <legend>계산 설정</legend>
+          <div class="grid grid--2">
+            <label class="field">
+              <span class="field__label">부가세 / Tax</span>
+              <select data-path="tax.mode" id="select-tax-mode">
+                <option value="exclusive">부가세 별도 (10% 추가)</option>
+                <option value="inclusive">부가세 포함 (금액에 포함)</option>
+                <option value="none">면세 / 부가세 없음</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">세율 (%)</span>
+              <input type="number" data-path="tax.rate" min="0" max="100" step="0.1" inputmode="decimal">
+            </label>
+            <label class="field">
+              <span class="field__label">할인</span>
+              <select data-path="discount.type" id="select-discount-type">
+                <option value="none">없음</option>
+                <option value="percent">정률 (%)</option>
+                <option value="amount">정액 (금액)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field__label">할인 값</span>
+              <input type="number" data-path="discount.value" min="0" step="0.01" inputmode="decimal">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel-block">
+          <legend>결제 정보</legend>
+          <div class="grid grid--2">
+            <label class="field">
+              <span class="field__label">결제 방법</span>
+              <select data-path="payment.method">
+                <option value="bank">계좌이체 / Bank Transfer</option>
+                <option value="paypal">PayPal</option>
+                <option value="wise">Wise</option>
+                <option value="other">기타 / Other</option>
+              </select>
+            </label>
+            <label class="field field--wide">
+              <span class="field__label">결제 안내 문구</span>
+              <textarea data-path="payment.details" rows="2" placeholder="Wise: billing@example.com&#10;Account holder: Haneul Kim"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="panel-block">
+          <legend>표시 옵션</legend>
+          <div class="checks">
+            <label class="check">
+              <input type="checkbox" data-path="options.koreanWords">
+              <span>한글 금액 병기 <small>(일금 …원정)</small></span>
+            </label>
+            <label class="check">
+              <input type="checkbox" data-path="options.englishWords">
+              <span>영문 금액 병기 <small>(Amount in words)</small></span>
+            </label>
+            <label class="check">
+              <input type="checkbox" data-path="options.brandFooter">
+              <span>문서 하단에 QuoteCraft 표기</span>
+            </label>
+          </div>
+          <label class="field">
+            <span class="field__label">비고 / Notes</span>
+            <textarea data-path="notes" rows="3" placeholder="· 견적 금액은 부가세 별도입니다.&#10;· 유효기간 내 계약 시 금액이 확정됩니다."></textarea>
+          </label>
+        </fieldset>
+
+        <div class="live-totals" aria-live="polite">
+          <div class="live-totals__row"><span>공급가액</span><strong id="live-supply">₩0</strong></div>
+          <div class="live-totals__row"><span>부가세</span><strong id="live-tax">₩0</strong></div>
+          <div class="live-totals__row live-totals__row--total"><span>총 합계</span><strong id="live-total">₩0</strong></div>
+        </div>
+
+        <aside class="upsell" id="upsell" hidden></aside>
+        <aside class="pro-teaser" id="pro-teaser" hidden></aside>
+
+        <footer class="form-foot">
+          <p>QuoteCraft는 회원가입·서버 없이 브라우저에서만 동작합니다. 입력한 내용은 이 기기의 저장소에만 보관되며 서버로 전송되지 않습니다.</p>
+          <p>만든 문서는 견적·인보이스 참고 자료이며, 세금계산서 발행 기능은 없습니다. <a href="privacy.html">개인정보처리방침</a></p>
+        </footer>
+      </section>
+
+      <section class="preview-panel" aria-label="A4 미리보기">
+        <div class="preview-bar">
+          <span class="preview-bar__state" id="preview-state">A4 미리보기</span>
+          <span class="preview-bar__hint">인쇄 대화상자에서 <b>PDF로 저장</b>을 선택하세요</span>
+        </div>
+        <div class="warnings" id="warnings" hidden></div>
+        <div class="page-stage">
+          <div class="page page--quote" id="page"></div>
+        </div>
+        <p class="preview-foot" id="preview-foot"></p>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="dialog" id="draft-dialog" aria-labelledby="draft-title">
+    <div class="dialog__head">
+      <h2 id="draft-title">임시저장</h2>
+      <button type="button" class="dialog__close" data-close="1" aria-label="닫기">×</button>
+    </div>
+    <div class="dialog__body">
+      <label class="field">
+        <span class="field__label">저장 이름</span>
+        <input type="text" id="draft-name" maxlength="60" placeholder="예: 모닝브루 홈페이지 견적">
+      </label>
+      <div class="inline-actions">
+        <button type="button" class="btn btn--primary btn--small" id="btn-draft-confirm">이 이름으로 저장</button>
+        <span class="hint">최대 20개까지 이 브라우저에 저장됩니다.</span>
+      </div>
+      <h3 class="dialog__subtitle">저장된 문서</h3>
+      <ul class="draft-list" id="draft-list"></ul>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
