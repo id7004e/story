@@ -453,6 +453,7 @@ tfoot td { background: #f8fafc; font-weight: 700; }
   padding: 0;
   list-style: none;
 }
+.cards--two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .cards li { margin: 0; }
 .cards a {
   display: block;
