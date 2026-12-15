@@ -677,7 +677,7 @@ input::placeholder, textarea::placeholder { color: #a2acb8; }
 .form-foot__links a:hover { color: var(--navy); text-decoration: underline; }
 .form-foot__copy { margin: 0; font-size: 10px; color: #93a0ae; }
 
-/* ---------------- 사이트 내비게이션 바 (index.html) ---------------- */
+/* ---------------- 사이트 내비게이션 (index.html) ---------------- */
 .nav-bar {
   flex: 0 0 auto;
   background: #fff;
@@ -686,18 +686,66 @@ input::placeholder, textarea::placeholder { color: #a2acb8; }
   overflow-x: auto;
   z-index: 4;
 }
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 600;
+}
 .nav-bar .site-nav {
   max-width: 1120px;
   margin: 0 auto;
   padding: 3px 0 4px;
-  font-size: 12.5px;
 }
-.nav-bar .site-nav > a,
-.nav-bar .nav-item__link { padding: 4px 9px; }
-.nav-bar .nav-sub { top: calc(100% + 2px); }
+.site-nav > a,
+.nav-item__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  color: #3a4757;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav > a:hover,
+.nav-item:hover .nav-item__link,
+.nav-item:focus-within .nav-item__link { background: var(--navy-soft); color: var(--navy); }
+.site-nav > a[aria-current="page"] { background: var(--navy); color: #fff; }
+.nav-item { position: relative; }
+.nav-item .caret { font-size: 10px; opacity: 0.7; }
+.nav-sub {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 2px);
+  min-width: 208px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(21, 39, 63, 0.12);
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  z-index: 40;
+}
+.nav-item:hover .nav-sub,
+.nav-item:focus-within .nav-sub { display: flex; }
+.nav-sub a {
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: #3a4757;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-sub a:hover { background: var(--navy-soft); color: var(--navy); }
 @media (max-width: 700px) {
   .nav-bar { padding: 0 12px; }
-  .nav-bar .site-nav { font-size: 12.5px; width: max-content; }
+  .nav-bar .site-nav { width: max-content; }
+  .nav-sub { display: none !important; }
 }
 
 /* ---------------- 다이얼로그 / 토스트 ---------------- */
