@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>목표 마진에서 판매가 역산하기 — 마크업과 마진의 차이 | MarginCraft</title>
+  <meta name="description" content="원가에 30%를 붙이면 마진은 23%밖에 안 됩니다. 마크업과 마진의 차이, 수수료·광고비를 반영해 목표 마진에서 판매가를 역산하는 공식과 카테고리별 목표 마진 예시를 정리했습니다.">
+  <link rel="canonical" href="https://id7004e.github.io/story/margincraft/guides/guide-target-margin.html">
+  <meta name="theme-color" content="#0f5148">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="목표 마진에서 판매가 역산하기">
+  <meta property="og:description" content="마크업 30%는 마진 23%입니다. 목표 마진을 남기는 판매가를 계산하는 방법.">
+  <meta property="og:url" content="https://id7004e.github.io/story/margincraft/guides/guide-target-margin.html">
+  <meta property="og:site_name" content="MarginCraft">
+  <meta name="twitter:card" content="summary">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5422876102529262" crossorigin="anonymous"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5148'/%3E%3Cpath d='M16 44l9-13 7 8 15-19' stroke='%23ffffff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='47' cy='20' r='3.4' fill='%23c1761f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-head">
+    <div class="site-head__inner">
+      <a class="brand" href="../index.html" aria-label="MarginCraft 홈">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">
+          <span class="brand__name">MarginCraft</span>
+          <span class="brand__tag">셀러 마진 · 랜디드코스트</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">마진 계산기</a>
+        <div class="nav-item">
+          <a class="nav-item__link" href="index.html" aria-haspopup="true">가이드 <span class="caret" aria-hidden="true">▾</span></a>
+          <div class="nav-sub">
+            <a href="guide-kr-market-fees.html">국내 수수료·부가세</a>
+            <a href="guide-amazon-landed-cost.html">아마존 랜디드코스트</a>
+            <a href="guide-breakeven-ads.html">손익분기·ROAS</a>
+            <a href="guide-target-margin.html" aria-current="page">목표 마진 역산</a>
+          </div>
+        </div>
+        <a href="../about.html">소개</a>
+        <a href="../terms.html">이용약관</a>
+        <a href="../privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="article" id="main">
+      <p class="crumb"><a href="../index.html">MarginCraft</a> <span aria-hidden="true">›</span> <a href="index.html">가이드</a> <span aria-hidden="true">›</span> 목표 마진 역산</p>
+
+      <h1>목표 마진에서 판매가 역산하기 — 마크업 30%는 마진 23%입니다</h1>
+      <p class="lede">"원가에 30% 붙여서 팔면 되지"라고 정하면, 실제 마진은 23%입니다. 여기에 수수료 3.63%와 광고비가 빠지면 15% 아래로 내려갑니다. 이 글은 마크업과 마진을 구분하고, 원하는 마진에서 <strong>판매가를 거꾸로 계산</strong>하는 방법을 정리합니다.</p>
+      <p class="meta-line">2026년 12월 16일 · 읽는 시간 약 8분 · MarginCraft 편집팀</p>
+
+      <div class="summary-box summary-box--en">
+        <h2>In English</h2>
+        <p><strong>Markup and margin use different denominators.</strong> Marking up a ₩10,000 cost by 30% gives ₩13,000, which is a 23% margin. To earn a 30% margin you need ₩14,286. Once channel fees and ad spend are involved the formula becomes: price = (cost + shipping + ads) × 1.1 ÷ (1 − fee rate − ad rate − target margin). Getting this wrong by a few points is the difference between a viable product and one that only looks profitable.</p>
+      </div>
+
+      <h2 id="diff">1. 마크업과 마진은 분모가 다릅니다</h2>
+      <p>마크업은 <strong>원가</strong>에 대한 비율, 마진은 <strong>판매가</strong>에 대한 비율입니다. 분모가 다르니 같은 %라도 금액이 달라집니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>원가 10,000원 기준 — 마크업과 마진 비교</caption>
+          <thead>
+            <tr><th scope="col" class="num">마크업</th><th scope="col" class="num">판매가</th><th scope="col" class="num">실제 마진율</th><th scope="col" class="num">목표 마진</th><th scope="col" class="num">필요한 판매가</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">20%</td><td class="num">12,000원</td><td class="num">16.7%</td><td class="num">20%</td><td class="num">12,500원</td></tr>
+            <tr><td class="num">30%</td><td class="num">13,000원</td><td class="num">23.1%</td><td class="num">30%</td><td class="num">14,286원</td></tr>
+            <tr><td class="num">50%</td><td class="num">15,000원</td><td class="num">33.3%</td><td class="num">50%</td><td class="num">20,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>마크업 50%는 마진 33.3%입니다. 두 방식의 간격은 마크업이 커질수록 벌어집니다. 마크업 100%는 마진 50%이고, 마크업 200%에서야 마진 66.7%가 됩니다.</p>
+      <div class="callout callout--warn">
+        <strong>이 차이가 실무에서 만드는 일</strong>
+        <p>원가 10,000원 상품을 "마진 30%"라고 생각하고 13,000원에 올렸다면 실제 마진은 23%입니다. 여기에 수수료 3.63%(472원)와 광고 5%(590원)가 빠지면 마진은 15%로 떨어집니다. 목표를 30%로 잡았다면 1,286원을 더 받아야 했습니다.</p>
+      </div>
+
+      <h2 id="formula">2. 수수료를 반영한 역산 공식</h2>
+      <p>판매가를 올리면 수수료와 광고비도 함께 올라가므로, 단순히 "원가 ÷ (1 − 마진)"으로는 맞지 않습니다. 판매가에 비례하는 비용을 분모로 옮겨야 합니다.</p>
+      <div class="mc-formula" style="background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.9;overflow-x:auto;">
+판매가 = (원가 + 배송비 + 광고비) × 1.1 ÷ (1 − 수수료율 − 광고율 − 목표 마진율)
+
+· 1.1 = 부가세 10% (부가세 제외 매출로 계산한 마진을 판매가로 되돌리는 값)
+· 분모가 0 이하가 되면 그 마진은 수수료·광고비 구조상 불가능합니다
+      </div>
+      <p>원가 11,000원(부가세 포함), 무료배송 3,000원, 수수료 3.63%, 광고 매출 5%인 상품에 목표 마진을 바꿔 가며 계산하면 다음과 같습니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>목표 마진별 필요 판매가 (원가 11,000원, 배송 3,000원, 수수료 3.63%, 광고 5%)</caption>
+          <thead>
+            <tr><th scope="col" class="num">목표 마진</th><th scope="col" class="num">필요 판매가</th><th scope="col" class="num">개당 이익</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">10%</td><td class="num">17,205원</td><td class="num">1,564원</td><td>판매는 쉽지만 남는 게 적음</td></tr>
+            <tr><td class="num">20%</td><td class="num">19,616원</td><td class="num">3,567원</td><td>대량 판매 상품의 현실적 하한</td></tr>
+            <tr><td class="num">25%</td><td class="num">21,094원</td><td class="num">4,794원</td><td>광고를 켜도 견디는 수준</td></tr>
+            <tr><td class="num">30%</td><td class="num">22,812원</td><td class="num">6,222원</td><td>반품·할인 여유 확보</td></tr>
+            <tr><td class="num">40%</td><td class="num">27,253원</td><td class="num">9,910원</td><td>차별화 상품·니치 시장</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>목표 마진 5%p 차이가 판매가 1,700~2,600원 차이를 만듭니다. 경쟁이 치열한 카테고리에서 "30%는 무리"라는 판단이 들면, 목표를 낮추기 전에 <strong>원가·수수료·배송비</strong>를 먼저 손보는 편이 낫습니다.</p>
+
+      <h2 id="howmuch">3. 목표 마진은 몇 %로 잡아야 하나</h2>
+      <p>정답은 없지만, 카테고리와 반품률에 따라 현실적인 범위가 있습니다. 아래는 국내 셀러들이 흔히 쓰는 참고 범위입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>카테고리별 목표 마진 참고 범위 (부가세 제외 매출 기준)</caption>
+          <thead>
+            <tr><th scope="col">카테고리</th><th scope="col" class="num">목표 마진</th><th scope="col">이유</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>식품·생필품</td><td class="num">10~20%</td><td>가격 비교가 쉽고 반복 구매가 많아 회전으로 벌어야 합니다.</td></tr>
+            <tr><td>생활용품·주방</td><td class="num">20~35%</td><td>반품률이 낮아 상대적으로 여유가 있습니다.</td></tr>
+            <tr><td>패션·잡화</td><td class="num">45~60%</td><td>반품률 10~30%, 시즌 재고 리스크가 큽니다.</td></tr>
+            <tr><td>뷰티·화장품</td><td class="num">40~60%</td><td>광고 경쟁이 치열하고 체험·리뷰 비용이 듭니다.</td></tr>
+            <tr><td>디지털·전자악세서리</td><td class="num">25~40%</td><td>AS·불량 교체 비용을 마진에 미리 넣어야 합니다.</td></tr>
+            <tr><td>디지털 파일·강의</td><td class="num">70~90%</td><td>재고 원가가 없고 플랫폼 수수료만 붙습니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--tip">
+        <strong>마진에는 반드시 "숨은 비용"을 넣으세요</strong>
+        <p>반품, 불량 교체, 쿠폰 부담, CS 응대 시간이 마진에서 빠지면 숫자는 좋아 보이지만 통장은 그렇지 않습니다. 목표 마진을 5%p 높게 잡아 두면 이런 비용을 흡수할 여유가 생깁니다.</p>
+      </div>
+
+      <h2 id="psych">4. 계산된 가격을 그대로 쓰지 않는 이유</h2>
+      <p>역산으로 나온 21,094원을 그대로 올리는 경우는 드뭅니다. 소비자는 끝자리에 민감하고, 플랫폼은 가격대별 노출 기준을 갖고 있습니다.</p>
+      <ul>
+        <li><strong>끝수 조정:</strong> 21,094원 → 20,900원(마진 -0.6%p) 또는 21,500원(+1.0%p). 100원 단위가 자연스럽습니다.</li>
+        <li><strong>심리적 가격대:</strong> 29,900원과 30,000원은 100원 차이지만 체감은 다릅니다. 9,900 / 19,900 / 29,900 구간이 여전히 유효합니다.</li>
+        <li><strong>쿠폰 여유:</strong> 계산된 판매가에 5~10% 쿠폰을 걸 계획이라면, 그만큼을 미리 더해 두고 할인 후 가격이 목표 마진을 넘게 설계합니다.</li>
+        <li><strong>채널별 차등:</strong> 수수료가 낮은 자사몰은 조금 낮게, 수수료가 높은 오픈마켓은 높게 두는 방식이 통상적입니다. 다만 최저가 정책 위반이 되지 않도록 채널 규정을 확인하세요.</li>
+      </ul>
+
+      <h2 id="lower">5. 경쟁 가격이 목표가보다 낮을 때</h2>
+      <p>계산된 판매가보다 경쟁사 가격이 낮다고 바로 가격을 내리면, 마진이 0에 가까워집니다. 순서를 바꿔 접근하세요.</p>
+      <ol class="steps">
+        <li>
+          <strong>원가 구조를 다시 본다</strong>
+          <p>매입 단가를 10% 낮추면 판매가는 2,000원 안팎 내려갑니다. 소량 구매를 묶어 단가 협상을 하거나, 포장·부자재를 단순화하는 것만으로도 마진이 달라집니다.</p>
+        </li>
+        <li>
+          <strong>수수료가 낮은 채널을 병행한다</strong>
+          <p>같은 상품을 스마트스토어(3.63%)와 쿠팡(10.8%)에 함께 올리면, 채널별 최적 가격이 달라집니다. 수수료가 낮은 채널에서 가격 경쟁력을 확보할 수 있습니다.</p>
+        </li>
+        <li>
+          <strong>구성과 배송 조건을 바꾼다</strong>
+          <p>2개 묶음, 사은품, 무료배송 조건 변경으로 단가를 유지하면서 체감 가격을 낮출 수 있습니다. 배송비를 분리하면 상품가는 내려가고 마진은 유지됩니다.</p>
+        </li>
+        <li>
+          <strong>목표 마진을 낮추는 것은 마지막</strong>
+          <p>광고·반품 여유가 없는 마진은 오래 가지 않습니다. 목표를 낮출 때는 반품률과 광고비를 함께 낮출 계획이 있어야 합니다.</p>
+        </li>
+      </ol>
+
+      <h2 id="faq">6. 자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>마진율은 판매가 대비인가요, 매출(부가세 제외) 대비인가요?</summary>
+          <div><p>이 사이트는 <strong>부가세 제외 매출 대비</strong>로 계산합니다. 판매가 대비로 계산하면 부가세 10%가 마진을 낮추는 것처럼 보입니다. 업계에서 말하는 마진율은 보통 부가세 제외 기준입니다.</p></div>
+        </details>
+        <details>
+          <summary>목표 마진을 50%로 잡으면 계산이 안 됩니다.</summary>
+          <div><p>수수료율과 광고율의 합이 목표 마진과 같아지면 분모가 0이 되어 판매가가 무한대가 됩니다. 예를 들어 수수료 12% + 광고 10%면 목표 마진은 78% 미만이어야 계산됩니다. 계산기는 이 경우 "계산 불가"로 표시합니다.</p></div>
+        </details>
+        <details>
+          <summary>광고비를 넣지 않고 계산하면 어떻게 되나요?</summary>
+          <div><p>광고를 전혀 하지 않는 조건의 판매가가 나옵니다. 실제로는 유입 비용이 들기 때문에, 최소한 매출의 3~5%는 넣고 계산한 뒤 광고를 켤 때 다시 조정하는 편이 안전합니다.</p></div>
+        </details>
+        <details>
+          <summary>여러 상품을 한 번에 계산할 수 있나요?</summary>
+          <div><p>화면에서는 한 상품씩 계산하고, <strong>CSV 저장</strong>으로 결과를 내려 엑셀에서 비교할 수 있습니다. SKU가 많다면 CSV를 이어 붙여 표로 관리하는 방식이 빠릅니다.</p></div>
+        </details>
+      </div>
+
+      <div class="cta">
+        <h2>목표 마진으로 판매가 계산하기</h2>
+        <p>판매가·원가·수수료를 넣고 목표 마진을 정하면, 그 마진을 남기는 판매가가 바로 나옵니다. 손익분기 가격과 함께 비교해 보세요.</p>
+        <a class="btn" href="../index.html">마진 계산기 열기 →</a>
+        <a class="btn btn--ghost" href="guide-breakeven-ads.html">손익분기·ROAS 가이드</a>
+      </div>
+
+      <h2 id="related">함께 읽으면 좋은 글</h2>
+      <ul class="cards">
+        <li><a href="guide-kr-market-fees.html"><strong>국내 수수료·부가세</strong><span>채널별 수수료가 마진을 어떻게 깎는지.</span></a></li>
+        <li><a href="guide-breakeven-ads.html"><strong>손익분기와 ROAS</strong><span>광고비 상한을 정하는 공식.</span></a></li>
+        <li><a href="guide-amazon-landed-cost.html"><strong>아마존 랜디드코스트</strong><span>해외 판매의 원가 구조.</span></a></li>
+      </ul>
+    </main>
+
+    <aside class="toc" aria-label="목차">
+      <p class="toc__title">이 페이지</p>
+      <ol>
+        <li><a href="#diff">1. 마크업 vs 마진</a></li>
+        <li><a href="#formula">2. 역산 공식</a></li>
+        <li><a href="#howmuch">3. 목표 마진 범위</a></li>
+        <li><a href="#psych">4. 가격 조정</a></li>
+        <li><a href="#lower">5. 경쟁 가격 대응</a></li>
+        <li><a href="#faq">6. FAQ</a></li>
+      </ol>
+      <p class="toc__foot">무료 도구 · <a href="../index.html">목표 마진 계산기</a></p>
+    </aside>
+  </div>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div>
+        <p class="site-foot__brand">MarginCraft</p>
+        <p>국내·해외 셀러를 위한 무료 마진·랜디드코스트 계산기.<br>회원가입 없이 브라우저에서만 동작하며, 입력값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div>
+        <p class="site-foot__title">도구</p>
+        <ul>
+          <li><a href="../index.html">국내 마진 계산기</a></li>
+          <li><a href="../index.html">해외 랜디드코스트</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-foot__title">가이드</p>
+        <ul>
+          <li><a href="guide-kr-market-fees.html">국내 수수료·부가세</a></li>
+          <li><a href="guide-amazon-landed-cost.html">아마존 랜디드코스트</a></li>
+          <li><a href="guide-breakeven-ads.html">손익분기·ROAS</a></li>
+          <li><a href="guide-target-margin.html">목표 마진 역산</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-foot__title">사이트</p>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="mailto:id7004e@gmail.com">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-foot__legal">© 2026 MarginCraft · 문의 id7004e@gmail.com · 수수료율·세율은 변경될 수 있으며, 이 글은 일반적인 참고 자료입니다.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /story/margincraft/
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://id7004e.github.io/story/margincraft/sitemap.xml

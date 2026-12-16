@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>무료 업무 도구 모음 — QuoteCraft(견적서·인보이스) · MarginCraft(셀러 마진 계산기)</title>
+  <meta name="description" content="회원가입 없이 브라우저에서 바로 쓰는 무료 업무 도구. 프리랜서를 위한 견적서·인보이스 생성기 QuoteCraft와 셀러를 위한 마진·랜디드코스트 계산기 MarginCraft를 한곳에서 확인하세요.">
+  <link rel="canonical" href="https://id7004e.github.io/story/">
+  <meta name="theme-color" content="#0f2f3a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="무료 업무 도구 모음 — QuoteCraft · MarginCraft">
+  <meta property="og:description" content="견적서·인보이스 생성기와 셀러 마진 계산기. 설치·회원가입 없이 브라우저에서.">
+  <meta property="og:url" content="https://id7004e.github.io/story/">
+  <meta property="og:site_name" content="도구 모음">
+  <meta name="twitter:card" content="summary">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5422876102529262" crossorigin="anonymous"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2f3a'/%3E%3Cpath d='M18 44h28M18 32h28M18 20h28' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink:#16211f; --muted:#64756f; --line:#dbe5e1; --bg:#f6f9f8;
+      --q:#1f3a5f; --m:#0f5148; --accent:#c1761f;
+      --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:var(--font); color:var(--ink); background:var(--bg); line-height:1.72; -webkit-font-smoothing:antialiased; }
+    a { color:var(--m); }
+    .skip-link { position:absolute; left:-9999px; }
+    .skip-link:focus { left:0; background:#0f2f3a; color:#fff; padding:8px 14px; z-index:10; }
+    header.top { background:#fff; border-bottom:1px solid var(--line); }
+    header.top .wrap { max-width:1040px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit; margin-right:auto; }
+    .mark { width:34px; height:34px; border-radius:10px; background:#0f2f3a; color:#fff; display:grid; place-items:center; font-weight:800; }
+    .brand b { font-size:16px; letter-spacing:-0.02em; }
+    .brand span.small { display:block; font-size:11px; color:var(--muted); font-weight:400; }
+    nav.links { display:flex; gap:4px; flex-wrap:wrap; font-size:13px; font-weight:600; }
+    nav.links a { padding:6px 10px; border-radius:8px; text-decoration:none; color:#3a4757; }
+    nav.links a:hover { background:#eef4f2; color:var(--m); }
+    main { max-width:1040px; margin:0 auto; padding:0 20px 40px; }
+    .hero { padding:42px 0 6px; }
+    h1 { font-size:30px; line-height:1.3; letter-spacing:-0.03em; margin:0 0 12px; color:#0f2f3a; }
+    .hero p { font-size:16px; color:#45505f; margin:0 0 8px; max-width:660px; }
+    h2 { font-size:19px; letter-spacing:-0.02em; color:#0f2f3a; margin:36px 0 12px; }
+    h2::before { content:""; display:block; width:30px; height:3px; border-radius:2px; background:var(--accent); margin-bottom:9px; }
+    .tools { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin:0; padding:0; list-style:none; }
+    .tool { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 20px 18px; display:flex; flex-direction:column; }
+    .tool__mark { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:17px; margin-bottom:12px; }
+    .tool--q .tool__mark { background:#1f3a5f; }
+    .tool--m .tool__mark { background:linear-gradient(150deg,#0f5148,#147a6a); }
+    .tool h3 { margin:0 0 4px; font-size:17px; letter-spacing:-0.02em; }
+    .tool--q h3 { color:#1f3a5f; }
+    .tool--m h3 { color:#0f5148; }
+    .tool p { font-size:13.5px; color:#45505f; margin:0 0 12px; line-height:1.7; }
+    .tool .tags { font-size:12px; color:var(--muted); margin:0 0 14px; }
+    .tool .btn { margin-top:auto; align-self:flex-start; }
+    .btn { display:inline-flex; align-items:center; gap:6px; background:#0f2f3a; color:#fff; text-decoration:none; font-weight:700; font-size:13.5px; padding:10px 16px; border-radius:10px; }
+    .btn:hover { background:#0b232b; color:#fff; }
+    .btn--q { background:#1f3a5f; } .btn--q:hover { background:#162d4a; }
+    .btn--m { background:#0f5148; } .btn--m:hover { background:#0a3b34; }
+    .btn--ghost { background:#fff; color:#0f2f3a; border:1px solid var(--line); font-weight:600; }
+    .btn--ghost:hover { background:#eef4f2; color:#0f2f3a; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin:0 0 8px; padding:0; list-style:none; }
+    .grid2 a { display:block; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-decoration:none; color:inherit; font-size:13.5px; }
+    .grid2 a:hover { border-color:#0f5148; }
+    .grid2 strong { display:block; font-size:13.5px; color:#0f5148; margin-bottom:2px; }
+    .grid2 span { font-size:12.5px; color:var(--muted); }
+    p { font-size:15px; margin:0 0 14px; }
+    footer { background:#fff; border-top:1px solid var(--line); margin-top:36px; }
+    footer .wrap { max-width:1040px; margin:0 auto; padding:24px 20px 30px; font-size:12.5px; color:var(--muted); }
+    footer nav { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:12px; }
+    footer nav a { color:#45505f; text-decoration:none; }
+    footer nav a:hover { color:#0f5148; text-decoration:underline; }
+    @media (max-width:640px) {
+      h1 { font-size:23px; }
+      .hero { padding:26px 0 4px; }
+      .tool .btn { width:100%; justify-content:center; }
+    }
+    @media print { header.top, footer, .btn { display:none !important; } ins.adsbygoogle, .adsbygoogle { display:none !important; } body { background:#fff; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <span class="mark" aria-hidden="true">≡</span>
+        <span><b>도구 모음</b><span class="small">무료 웹 도구 · 회원가입 없음</span></span>
+      </a>
+      <nav class="links" aria-label="도구 바로가기">
+        <a href="quotecraft/">QuoteCraft</a>
+        <a href="margincraft/">MarginCraft</a>
+        <a href="quotecraft/guides/">견적서 가이드</a>
+        <a href="margincraft/guides/">마진 가이드</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>일할 때 필요한 계산과 문서를, 브라우저에서 바로</h1>
+      <p>견적서를 만들고, 상품이 남는지 계산하는 일. 둘 다 스프레드시트와 워드로 하면 매번 같은 실수를 반복합니다. 아래 두 도구는 그 반복을 줄이려고 만든 무료 웹앱입니다.</p>
+      <p>설치도, 회원가입도, 서버 저장도 없습니다. 입력한 내용은 사용자의 브라우저 안에만 남습니다.</p>
+    </section>
+
+    <h2 id="tools">무료 도구 2종</h2>
+    <ul class="tools">
+      <li class="tool tool--q">
+        <span class="tool__mark" aria-hidden="true">Q</span>
+        <h3>QuoteCraft</h3>
+        <p>한국어 견적서와 영문 인보이스를 입력 즉시 A4 문서로 만들고 PDF로 저장합니다. 부가세·할인 자동 계산, 금액 병기, 상호·계좌 저장까지.</p>
+        <p class="tags">프리랜서 · 1인 사업자 · 견적서/인보이스</p>
+        <a class="btn btn--q" href="quotecraft/">견적서 만들기 →</a>
+      </li>
+      <li class="tool tool--m">
+        <span class="tool__mark" aria-hidden="true">M</span>
+        <h3>MarginCraft</h3>
+        <p>스마트스토어·쿠팡·오픈마켓과 Amazon·Shopify·Gumroad의 수수료·부가세·관세·광고비·반품을 반영해 개당 순이익과 손익분기 판매가를 계산합니다.</p>
+        <p class="tags">온라인 셀러 · 국내/해외 마진 · 랜디드코스트</p>
+        <a class="btn btn--m" href="margincraft/">마진 계산하기 →</a>
+      </li>
+    </ul>
+
+    <h2 id="guides">가이드</h2>
+    <ul class="grid2">
+      <li><a href="quotecraft/guides/guide-quote-basics.html"><strong>견적서 작성 기초</strong><span>필수 12항목, 단가 계산식, 수정 요청을 막는 문구.</span></a></li>
+      <li><a href="quotecraft/guides/guide-invoice-global.html"><strong>해외 인보이스</strong><span>Net 30, 송금 수단 비교, 영문 메일 템플릿.</span></a></li>
+      <li><a href="margincraft/guides/guide-kr-market-fees.html"><strong>국내 수수료·부가세</strong><span>채널별 수수료와 부가세 10%의 실수령 계산.</span></a></li>
+      <li><a href="margincraft/guides/guide-amazon-landed-cost.html"><strong>아마존 랜디드코스트</strong><span>관세·수입 부가세·FBA 수수료를 넣은 마진.</span></a></li>
+      <li><a href="margincraft/guides/guide-breakeven-ads.html"><strong>손익분기·ROAS</strong><span>광고를 켜도 되는지 판단하는 기준.</span></a></li>
+      <li><a href="margincraft/guides/guide-target-margin.html"><strong>목표 마진 역산</strong><span>마크업과 마진의 차이, 판매가 계산.</span></a></li>
+    </ul>
+
+    <h2 id="about">사이트에 대해</h2>
+    <p>이 사이트의 도구는 개인 운영자가 만들고 무료로 제공합니다. 운영 비용은 Google AdSense 광고로 충당하며, 광고와 쿠키 처리 방식은 각 도구의 개인정보처리방침에 안내하고 있습니다. 계산 결과와 가이드는 일반적인 참고 자료이며, 세무·법률 판단은 전문가에게 확인하세요.</p>
+    <p>문의: <a href="mailto:id7004e@gmail.com">id7004e@gmail.com</a></p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="사이트 안내">
+        <a href="quotecraft/">QuoteCraft</a>
+        <a href="quotecraft/about.html">QuoteCraft 소개</a>
+        <a href="quotecraft/terms.html">이용약관</a>
+        <a href="quotecraft/privacy.html">개인정보</a>
+        <a href="margincraft/">MarginCraft</a>
+        <a href="margincraft/about.html">MarginCraft 소개</a>
+        <a href="margincraft/terms.html">이용약관</a>
+        <a href="margincraft/privacy.html">개인정보</a>
+        <a href="mailto:id7004e@gmail.com">문의</a>
+      </nav>
+      <p style="margin:0;">© 2026 도구 모음 · 문의 id7004e@gmail.com · 각 도구의 결과는 참고 자료이며, 세금계산서 발행이나 세무 신고를 대신하지 않습니다.</p>
+    </div>
+  </footer>
+</body>
+</html>

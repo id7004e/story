@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>아마존 랜디드코스트 계산법 — 관세·수입 부가세·FBA 수수료 넣은 진짜 마진 | MarginCraft</title>
+  <meta name="description" content="Amazon FBA 셀러가 반드시 계산해야 하는 랜디드코스트(상품 원가+국제 배송+관세+수입 부가세)와 Referral fee·FBA fee를 한 줄씩 정리했습니다. $29.99 상품의 실제 마진과 손익분기 판매가 계산 예시 포함.">
+  <link rel="canonical" href="https://id7004e.github.io/story/margincraft/guides/guide-amazon-landed-cost.html">
+  <meta name="theme-color" content="#0f5148">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="아마존 랜디드코스트 계산법 — 관세·수입 부가세·FBA 수수료">
+  <meta property="og:description" content="상품 원가만 보면 남는 장사처럼 보입니다. 랜디드코스트와 FBA 수수료까지 넣은 실제 마진을 계산합니다.">
+  <meta property="og:url" content="https://id7004e.github.io/story/margincraft/guides/guide-amazon-landed-cost.html">
+  <meta property="og:site_name" content="MarginCraft">
+  <meta name="twitter:card" content="summary">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5422876102529262" crossorigin="anonymous"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5148'/%3E%3Cpath d='M16 44l9-13 7 8 15-19' stroke='%23ffffff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-head">
+    <div class="site-head__inner">
+      <a class="brand" href="../index.html" aria-label="MarginCraft 홈">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">
+          <span class="brand__name">MarginCraft</span>
+          <span class="brand__tag">셀러 마진 · 랜디드코스트</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">마진 계산기</a>
+        <div class="nav-item">
+          <a class="nav-item__link" href="index.html" aria-haspopup="true">가이드 <span class="caret" aria-hidden="true">▾</span></a>
+          <div class="nav-sub">
+            <a href="guide-kr-market-fees.html">국내 수수료·부가세</a>
+            <a href="guide-amazon-landed-cost.html" aria-current="page">아마존 랜디드코스트</a>
+            <a href="guide-breakeven-ads.html">손익분기·ROAS</a>
+            <a href="guide-target-margin.html">목표 마진 역산</a>
+          </div>
+        </div>
+        <a href="../about.html">소개</a>
+        <a href="../terms.html">이용약관</a>
+        <a href="../privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="article" id="main">
+      <p class="crumb"><a href="../index.html">MarginCraft</a> <span aria-hidden="true">›</span> <a href="index.html">가이드</a> <span aria-hidden="true">›</span> 아마존 랜디드코스트</p>
+
+      <h1>아마존 랜디드코스트 계산법 — 관세·수입 부가세·FBA 수수료까지</h1>
+      <p class="lede">중국에서 12,000원에 사서 미국에서 $29.99에 판다는 말은 매출 이야기일 뿐입니다. 그 상품이 미국 창고에 도착하기까지 들어간 돈(랜디드코스트)과 아마존이 가져가는 수수료를 빼야 마진이 나옵니다. 이 글은 그 항목을 하나씩 계산합니다.</p>
+      <p class="meta-line">2026년 12월 16일 · 읽는 시간 약 11분 · MarginCraft 편집팀</p>
+
+      <div class="summary-box summary-box--en">
+        <h2>In English</h2>
+        <p><strong>Landed cost is everything you spend to get one unit into the fulfilment centre: goods, freight, duty, and any non-recoverable import VAT.</strong> Your Amazon profit is then the sale price minus referral fee, FBA fee, advertising, returns, and that landed cost. For a unit bought at ₩12,000 with $4.50 freight and a $29.99 price (15% referral, $5.50 FBA, 10% ads), pre-tax profit is about $4.22 — a 14% margin, not the 58% that the sticker-price arithmetic suggests.</p>
+      </div>
+
+      <h2 id="what">1. 랜디드코스트란 무엇인가</h2>
+      <p>랜디드코스트(Landed Cost)는 상품이 <strong>판매 국가의 창고에 도착할 때까지</strong> 든 모든 비용의 합입니다. 회계에서는 재고 원가로 잡히고, 셀러에게는 "이 상품 하나에 얼마가 들어갔나"의 기준이 됩니다. 여기에 물류·플랫폼·광고 비용을 더해야 진짜 마진이 나옵니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>랜디드코스트 구성 항목</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">포함되는 것</th><th scope="col">빠뜨리기 쉬운 것</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>상품 원가</td><td>공장 도가(FOB), 샘플비, 검품비</td><td>결제 수수료, 환율 스프레드</td></tr>
+            <tr><td>국제 배송</td><td>항공·해상 운임, 보험, 통관 대행료</td><td>창고 입고 전 국내 운송비</td></tr>
+            <tr><td>관세</td><td>과세가격(상품+운임) × 관세율</td><td>품목별 HS코드 오분류</td></tr>
+            <tr><td>수입 부가세</td><td>EU·영국 등 수입 시 부과되는 VAT</td><td>환급 가능 여부(사업자등록)</td></tr>
+            <tr><td>기타</td><td>라벨링·리패키징, 인증 비용</td><td>1회성 비용의 개당 배분</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="calc">2. 한 줄씩 계산하기 — $29.99 상품 예시</h2>
+      <p>중국에서 개당 12,000원에 사서 미국 아마존에서 $29.99에 파는 경우를 가정합니다. 환율은 1,450원/달러입니다. 관세율은 품목에 따라 다르므로, 여기서는 0%와 8% 두 경우를 함께 보여 줍니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>랜디드코스트와 아마존 수수료 계산 (USD, 환율 1,450원)</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="num">계산</th><th scope="col" class="num">관세 0%</th><th scope="col" class="num">관세 8%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>상품 원가</td><td class="num">12,000원 ÷ 1,450</td><td class="num">$8.28</td><td class="num">$8.28</td></tr>
+            <tr><td>국제 배송비</td><td class="num">항공 소량</td><td class="num">$4.50</td><td class="num">$4.50</td></tr>
+            <tr><td>관세</td><td class="num">(8.28+4.50) × 관세율</td><td class="num">$0.00</td><td class="num">$1.02</td></tr>
+            <tr><td>수입 부가세</td><td class="num">(과세가격+관세) × 10%</td><td class="num">—</td><td class="num">$1.38 (환급 불가 시)</td></tr>
+            <tr><td><strong>랜디드코스트</strong></td><td class="num">합계</td><td class="num"><strong>$12.78</strong></td><td class="num"><strong>$15.18</strong></td></tr>
+            <tr><td>Referral fee</td><td class="num">$29.99 × 15%</td><td class="num">−$4.50</td><td class="num">−$4.50</td></tr>
+            <tr><td>FBA fulfillment</td><td class="num">소형 스탠다드 예시</td><td class="num">−$5.50</td><td class="num">−$5.50</td></tr>
+            <tr><td>광고비</td><td class="num">매출 × 10%</td><td class="num">−$3.00</td><td class="num">−$3.00</td></tr>
+            <tr><td><strong>세전 순이익</strong></td><td class="num">판매가 − 비용</td><td class="num"><strong>$4.22</strong></td><td class="num"><strong>$1.82</strong></td></tr>
+            <tr><td>마진율</td><td class="num">순이익 ÷ 판매가</td><td class="num">14.1%</td><td class="num">6.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>관세 8%가 붙으면 마진이 14.1%에서 6.1%로 떨어지고, 원화로는 6,114원에서 2,632원이 됩니다. 관세율 확인이 <strong>가격 결정보다 중요한 이유</strong>입니다.</p>
+      <div class="callout callout--info">
+        <strong>수입 부가세는 환급 여부를 먼저 확인하세요</strong>
+        <p>사업자로 수입하고 부가세 신고를 하면 수입 부가세를 매입세액으로 공제받을 수 있습니다. 반면 개인 자격으로 수입하거나 간이과세라면 그대로 비용이 됩니다. 계산기에서 "수입 부가세 환급 가능" 체크 상태에 따라 마진이 최대 2%p 이상 달라집니다.</p>
+      </div>
+
+      <h2 id="fees">3. 아마존이 가져가는 돈 — 요율 구조</h2>
+      <p>아마존 수수료는 크게 세 가지입니다. 요율은 카테고리·사이즈·시기에 따라 바뀌므로, 아래 값은 <strong>구조를 이해하기 위한 예시</strong>로 보고 실제 금액은 셀러센터의 수수료 미리보기로 확인하세요.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>아마존 판매 수수료의 종류</caption>
+          <thead>
+            <tr><th scope="col">수수료</th><th scope="col">과금 기준</th><th scope="col">일반적인 수준</th><th scope="col">주의점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Referral fee</td><td>판매가 × 카테고리 요율</td><td>15% (일부 카테고리 8~3%)</td><td>최소 수수료가 있어 저가 상품은 실효 요율이 더 높습니다.</td></tr>
+            <tr><td>FBA fulfilment</td><td>사이즈·무게 구간</td><td>소형 $3~4, 대형 $5~9</td><td>부피가 크면 요금이 급격히 올라갑니다.</td></tr>
+            <tr><td>보관료</td><td>재고 부피 × 보관 일수</td><td>비수기/성수기 3배 이상 차이</td><td>회전이 느린 재고는 마진을 잠식합니다.</td></tr>
+            <tr><td>월정액</td><td>Professional 셀러 고정</td><td>월 $39.99 내외</td><td>건수가 적으면 Individual 판매가 유리합니다.</td></tr>
+            <tr><td>환전</td><td>정산 통화 → 원화</td><td>1~2%</td><td>원화 환산 마진에서 반드시 빼야 합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="duty">4. 관세율과 HS코드 — 가장 많이 틀리는 부분</h2>
+      <p>관세율은 상품명이 아니라 <strong>HS코드</strong>로 결정됩니다. 같은 "가습기"라도 용량·재질·용도에 따라 코드가 달라지고, 코드에 따라 0%에서 20% 이상까지 벌어집니다. 잘못 분류하면 추후 추징과 가산세가 붙을 수 있습니다.</p>
+      <ul>
+        <li><strong>미국</strong>은 소액 면세(de minimis) 제도가 최근 몇 년 사이 여러 차례 바뀌었습니다. 과거 "$800 이하 면세"를 전제로 마진을 계산하면 실제와 크게 어긋날 수 있습니다.</li>
+        <li><strong>EU</strong>는 수입 부가세(VAT)가 국가별로 17~27%이며, 통상 수입 시점에 납부하고 사업자라면 신고로 공제받습니다.</li>
+        <li><strong>영국</strong>은 £135 이하 소액 수입에 대해 판매자가 VAT를 징수·납부하는 규정이 있어, 플랫폼이 대신 징수하는 구조를 확인해야 합니다.</li>
+      </ul>
+      <p>정확한 세율은 관세사·통관 대행사에 HS코드로 문의하거나, 각국 관세청 데이터베이스에서 확인하는 것이 가장 안전합니다. 이 사이트는 세율 자체를 제공하지 않고, <strong>입력한 세율로 마진을 계산</strong>하는 도구입니다.</p>
+
+      <h2 id="bep">5. 손익분기와 목표 마진 — 가격을 어디에 둘 것인가</h2>
+      <p>위 예시(관세 0%)에서 손익분기 판매가는 $24.37, 목표 마진 20%를 남기는 판매가는 $33.23입니다. 즉 $29.99는 "팔리지만 목표에는 못 미치는" 가격입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>판매가에 따른 마진 변화 (관세 0%, FBA $5.50, 광고 10%)</caption>
+          <thead>
+            <tr><th scope="col" class="num">판매가</th><th scope="col" class="num">순이익</th><th scope="col" class="num">마진율</th><th scope="col">해석</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">$22.99</td><td class="num">−$1.03</td><td class="num">−4.5%</td><td>손익분기 아래. 팔수록 손해</td></tr>
+            <tr><td class="num">$24.37</td><td class="num">$0.00</td><td class="num">0%</td><td>손익분기 판매가</td></tr>
+            <tr><td class="num">$29.99</td><td class="num">$4.22</td><td class="num">14.1%</td><td>현재 가격</td></tr>
+            <tr><td class="num">$33.23</td><td class="num">$6.65</td><td class="num">20.0%</td><td>목표 마진 20% 가격</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--tip">
+        <strong>가격을 올릴 수 없다면 원가를 봅니다</strong>
+        <p>경쟁 가격이 $29.99에 고정되어 있다면, 목표 마진을 맞추는 방법은 원가·운임·관세율을 낮추는 것입니다. 예를 들어 해상 운임으로 바꿔 개당 운임을 $4.50에서 $2.20으로 낮추면 순이익은 약 $6.5, 마진은 21%까지 올라갑니다.</p>
+      </div>
+
+      <h2 id="mistakes">6. 해외 셀러가 자주 하는 실수</h2>
+      <ul class="checklist">
+        <li>환율을 고정값으로 두고, 정산·환전 수수료를 빼지 않는다</li>
+        <li>관세를 상품 원가에만 적용한다(실제로는 운임 포함 과세가격 기준)</li>
+        <li>수입 부가세를 무조건 환급받을 수 있다고 가정한다</li>
+        <li>FBA 보관료·장기 보관 할증을 계산에서 뺀다</li>
+        <li>반품률을 0%로 두고 계산한다(해외 반품은 회수 비용이 국내보다 큽니다)</li>
+        <li>프로모션·쿠폰 비용을 판매자 부담으로 반영하지 않는다</li>
+      </ul>
+
+      <h2 id="faq">7. 자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>환율이 오르면 마진은 어떻게 되나요?</summary>
+          <div><p>원화로 원가를 지급하고 달러로 판매한다면, 환율이 오르면 원화 기준 마진은 좋아집니다. 반대로 원가를 달러로 결제한다면 환율 상승이 원가를 키웁니다. 계산기에서 환율을 바꿔 두 시나리오를 비교해 두는 것이 안전합니다.</p></div>
+        </details>
+        <details>
+          <summary>FBA와 판매자 직접 배송(FBM) 중 무엇으로 계산해야 하나요?</summary>
+          <div><p>FBA는 풀필먼트 비용을, FBM은 국제 배송비와 처리 시간을 넣습니다. 계산기의 "풀필먼트·출고비" 칸에 실제로 지불하는 금액을 넣으면 됩니다. 두 방식을 각각 계산해 개당 마진과 판매 속도를 함께 비교하세요.</p></div>
+        </details>
+        <details>
+          <summary>디지털 상품(Gumroad·Shopify)도 이 계산기로 되나요?</summary>
+          <div><p>됩니다. 배송비·관세·수입 부가세를 0으로 두고, 플랫폼 수수료(예: Gumroad 10%)와 결제 수수료만 넣으면 됩니다. 원가는 제작·라이선스 비용을 개당으로 나눠 넣으세요.</p></div>
+        </details>
+        <details>
+          <summary>관세율을 모르면 어떻게 넣어야 하나요?</summary>
+          <div><p>보수적으로 넣는 것이 좋습니다. 모르는 상태에서 0%로 계산하면 실제 마진이 6~10%p 낮아질 수 있습니다. 카테고리 평균 세율(예: 생활용품 3~8%, 의류 12~32%)로 넣고 계산한 뒤, 통관 결과로 보정하세요.</p></div>
+        </details>
+      </div>
+
+      <div class="cta">
+        <h2>내 상품으로 랜디드코스트 계산하기</h2>
+        <p>해외 모드에서 통화·환율·관세율·FBA 비용만 넣으면 랜디드코스트, 개당 순이익, 원화 환산 마진, 손익분기 판매가가 한 번에 나옵니다.</p>
+        <a class="btn" href="../index.html">해외 모드로 계산 →</a>
+        <a class="btn btn--ghost" href="guide-target-margin.html">목표 마진 역산 가이드</a>
+      </div>
+
+      <h2 id="related">함께 읽으면 좋은 글</h2>
+      <ul class="cards">
+        <li><a href="guide-kr-market-fees.html"><strong>국내 오픈마켓 수수료·부가세</strong><span>스마트스토어·쿠팡의 실수령 계산.</span></a></li>
+        <li><a href="guide-breakeven-ads.html"><strong>손익분기와 ROAS</strong><span>해외 광고도 결국 광고비 한도에서 판가름납니다.</span></a></li>
+        <li><a href="guide-target-margin.html"><strong>목표 마진 역산</strong><span>원하는 마진에서 판매가를 거꾸로 계산.</span></a></li>
+      </ul>
+    </main>
+
+    <aside class="toc" aria-label="목차">
+      <p class="toc__title">이 페이지</p>
+      <ol>
+        <li><a href="#what">1. 랜디드코스트 정의</a></li>
+        <li><a href="#calc">2. 한 줄씩 계산</a></li>
+        <li><a href="#fees">3. 아마존 수수료 구조</a></li>
+        <li><a href="#duty">4. 관세율·HS코드</a></li>
+        <li><a href="#bep">5. 손익분기·목표 마진</a></li>
+        <li><a href="#mistakes">6. 실수 체크리스트</a></li>
+        <li><a href="#faq">7. FAQ</a></li>
+      </ol>
+      <p class="toc__foot">무료 도구 · <a href="../index.html">랜디드코스트 계산기</a></p>
+    </aside>
+  </div>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div>
+        <p class="site-foot__brand">MarginCraft</p>
+        <p>국내·해외 셀러를 위한 무료 마진·랜디드코스트 계산기.<br>회원가입 없이 브라우저에서만 동작하며, 입력값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div>
+        <p class="site-foot__title">도구</p>
+        <ul>
+          <li><a href="../index.html">국내 마진 계산기</a></li>
+          <li><a href="../index.html">해외 랜디드코스트</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-foot__title">가이드</p>
+        <ul>
+          <li><a href="guide-kr-market-fees.html">국내 수수료·부가세</a></li>
+          <li><a href="guide-amazon-landed-cost.html">아마존 랜디드코스트</a></li>
+          <li><a href="guide-breakeven-ads.html">손익분기·ROAS</a></li>
+          <li><a href="guide-target-margin.html">목표 마진 역산</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-foot__title">사이트</p>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="mailto:id7004e@gmail.com">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-foot__legal">© 2026 MarginCraft · 문의 id7004e@gmail.com · 요율·세율은 변경될 수 있으며, 이 글은 일반적인 참고 자료입니다. 관세·세무 판단은 전문가에게 확인하세요.</p>
+  </footer>
+</body>
+</html>

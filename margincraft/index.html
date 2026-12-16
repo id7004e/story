@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MarginCraft — 셀러 마진·수수료·랜디드코스트 계산기 (국내·해외 무료)</title>
+  <meta name="description" content="스마트스토어·쿠팡·오픈마켓과 Amazon·Shopify·Gumroad 셀러를 위한 무료 마진 계산기. 수수료·부가세·광고비·반품률·랜디드코스트를 넣으면 개당 순이익, 손익분기 판매가, 목표 마진 판매가를 바로 계산합니다. 설치·회원가입 없이 브라우저에서.">
+  <meta name="theme-color" content="#0f5148">
+  <link rel="canonical" href="https://id7004e.github.io/story/margincraft/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MarginCraft — 셀러 마진·수수료 계산기 (국내·해외)">
+  <meta property="og:description" content="수수료·부가세·광고비·반품까지 넣은 진짜 마진과 손익분기 판매가를 1분 만에. 국내 오픈마켓과 해외 랜디드코스트 모드 지원.">
+  <meta property="og:url" content="https://id7004e.github.io/story/margincraft/">
+  <meta property="og:site_name" content="MarginCraft">
+  <meta name="twitter:card" content="summary">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5422876102529262" crossorigin="anonymous"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5148'/%3E%3Cpath d='M16 44l9-13 7 8 15-19' stroke='%23ffffff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='47' cy='20' r='3.4' fill='%23c1761f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="mc-body">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="mc-head">
+    <div class="mc-head__inner">
+      <a class="mc-brand" href="./" aria-label="MarginCraft 홈">
+        <span class="mc-brand__mark" aria-hidden="true">M</span>
+        <span class="mc-brand__text">
+          <span class="mc-brand__name">MarginCraft</span>
+          <span class="mc-brand__tag">셀러 마진 · 랜디드코스트 계산기</span>
+        </span>
+      </a>
+
+      <div class="mc-mode" role="group" aria-label="계산 모드 선택">
+        <button type="button" class="mc-mode__btn is-active" data-mode="kr" aria-pressed="true"><span aria-hidden="true">🇰🇷</span> 국내</button>
+        <button type="button" class="mc-mode__btn" data-mode="intl" aria-pressed="false"><span aria-hidden="true">🌐</span> 해외</button>
+      </div>
+
+      <div class="mc-head__actions">
+        <span class="mc-save-flag" id="save-flag" aria-live="polite"></span>
+        <button type="button" class="btn btn--ghost btn--small" id="btn-sample"><span aria-hidden="true">↻</span> <span class="lbl">샘플</span></button>
+        <button type="button" class="btn btn--small" id="btn-print"><span aria-hidden="true">🖨</span> <span class="lbl">리포트 PDF</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mc-nav-bar">
+    <div class="mc-nav-bar__inner">
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="index.html" aria-current="page">마진 계산기</a>
+        <div class="nav-item">
+          <a class="nav-item__link" href="guides/index.html" aria-haspopup="true">가이드 <span class="caret" aria-hidden="true">▾</span></a>
+          <div class="nav-sub">
+            <a href="guides/guide-kr-market-fees.html">국내 수수료·부가세</a>
+            <a href="guides/guide-amazon-landed-cost.html">아마존 랜디드코스트</a>
+            <a href="guides/guide-breakeven-ads.html">손익분기·ROAS</a>
+            <a href="guides/guide-target-margin.html">목표 마진 역산</a>
+          </div>
+        </div>
+        <a href="about.html">소개</a>
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mc-wrap">
+    <div class="mc-intro">
+      <h1>수수료·부가세·광고비까지 넣은 <strong>진짜 마진</strong>을 계산하세요</h1>
+      <p>판매가에서 원가만 빼면 남는 것처럼 보이지만, 실제 통장에 들어오는 돈은 다릅니다. 채널 수수료·결제 수수료·부가세·광고비·반품 손실을 모두 반영해 <strong>개당 순이익</strong>과 <strong>손익분기 판매가</strong>, <strong>목표 마진 판매가</strong>를 계산합니다. 입력값은 브라우저에만 저장됩니다.</p>
+    </div>
+
+    <div class="mc-main" id="main">
+      <!-- ================= 입력 ================= -->
+      <div class="mc-form">
+
+        <!-- ---------- 국내 ---------- -->
+        <section id="form-kr" aria-label="국내 판매 입력">
+          <div class="mc-block">
+            <div class="mc-block__head">
+              <h2 class="mc-block__title">1. 채널 선택</h2>
+              <span class="mc-block__hint">수수료율 기본값을 채워 넣습니다 (직접 수정 가능)</span>
+            </div>
+            <div class="mc-presets" id="kr-presets" role="group" aria-label="국내 채널 프리셋"></div>
+            <p class="mc-form-note" id="kr-preset-note" hidden></p>
+
+            <div class="mc-grid">
+              <div class="mc-field">
+                <label for="kr-channel-fee">채널 수수료율 <span class="unit">%</span></label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="kr-channel-fee" inputmode="decimal" step="0.01" min="0" max="100" value="3.63" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="kr-payment-fee">결제(PG) 수수료율 <span class="unit">%</span></label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="kr-payment-fee" inputmode="decimal" step="0.01" min="0" max="100" value="0" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-block">
+            <div class="mc-block__head">
+              <h2 class="mc-block__title">2. 판매가와 원가</h2>
+              <span class="mc-block__hint">판매가는 고객이 결제하는 부가세 포함 금액</span>
+            </div>
+            <div class="mc-grid">
+              <div class="mc-field">
+                <label for="kr-sale">판매가 (부가세 포함)</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="kr-sale" inputmode="numeric" step="1" min="0" value="29900" class="has-suffix">
+                  <span class="suffix">원</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="kr-cost">매입가 (상품 원가)</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="kr-cost" inputmode="numeric" step="1" min="0" value="11000" class="has-suffix">
+                  <span class="suffix">원</span>
+                </div>
+                <label class="mc-check" for="kr-cost-vat"><input type="checkbox" id="kr-cost-vat" checked> 매입가에 부가세 포함</label>
+              </div>
+              <div class="mc-field">
+                <label for="kr-ship">셀러 부담 출고 배송비</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="kr-ship" inputmode="numeric" step="1" min="0" value="3000" class="has-suffix">
+                  <span class="suffix">원</span>
+                </div>
+                <p class="mc-field-note">고객이 배송비를 내면 0원. 무료배송이면 실제 택배비를 넣으세요.</p>
+              </div>
+              <div class="mc-field">
+                <label for="kr-ad-mode">광고비 입력 방식</label>
+                <div class="mc-seg" id="kr-ad-mode" role="group" aria-label="광고비 입력 방식">
+                  <button type="button" data-admode="fixed" aria-pressed="false">건당 원</button>
+                  <button type="button" data-admode="percent" class="is-active" aria-pressed="true">매출 %</button>
+                </div>
+                <div class="mc-input-wrap" style="margin-top:6px;">
+                  <input type="number" id="kr-ad" inputmode="decimal" step="0.01" min="0" value="5" class="has-suffix" aria-label="광고비">
+                  <span class="suffix" id="kr-ad-suffix">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-block">
+            <div class="mc-block__head">
+              <h2 class="mc-block__title">3. 반품·목표</h2>
+              <span class="mc-block__hint">반품은 매출을 되돌리고 비용은 남깁니다</span>
+            </div>
+            <div class="mc-grid mc-grid--3">
+              <div class="mc-field">
+                <label for="kr-return-rate">반품률</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="kr-return-rate" inputmode="decimal" step="0.1" min="0" max="100" value="5" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="kr-return-ship">반품 회수 배송비</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="kr-return-ship" inputmode="numeric" step="1" min="0" value="3000" class="has-suffix">
+                  <span class="suffix">원</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="kr-nonresell">재판매 불가율</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="kr-nonresell" inputmode="decimal" step="1" min="0" max="100" value="30" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="mc-field mc-field--wide">
+                <label for="kr-target">목표 마진율 (매출 대비)</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="kr-target" inputmode="decimal" step="0.5" min="0" max="99" value="25" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+                <p class="mc-field-note">이 마진을 남기려면 얼마에 팔아야 하는지 오른쪽에서 계산합니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---------- 해외 ---------- -->
+        <section id="form-intl" aria-label="해외 판매 입력" hidden>
+          <div class="mc-block">
+            <div class="mc-block__head">
+              <h2 class="mc-block__title">1. 판매 채널</h2>
+              <span class="mc-block__hint">플랫폼·결제 수수료 기본값을 채웁니다</span>
+            </div>
+            <div class="mc-presets" id="in-presets" role="group" aria-label="해외 채널 프리셋"></div>
+            <p class="mc-form-note" id="in-preset-note" hidden></p>
+
+            <div class="mc-grid mc-grid--3">
+              <div class="mc-field">
+                <label for="in-currency">통화</label>
+                <div class="mc-input-wrap">
+                  <select id="in-currency">
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="JPY">JPY (¥)</option>
+                    <option value="AUD">AUD (A$)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="in-referral">플랫폼 수수료율</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="in-referral" inputmode="decimal" step="0.1" min="0" max="100" value="15" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="in-fulfill">풀필먼트·출고비</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="in-fulfill" inputmode="decimal" step="0.01" min="0" value="5.5" class="has-suffix">
+                  <span class="suffix" id="in-fulfill-cur">$</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="in-payment-pct">결제 수수료율</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="in-payment-pct" inputmode="decimal" step="0.1" min="0" max="100" value="0" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="in-payment-fixed">결제 고정 수수료</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="in-payment-fixed" inputmode="decimal" step="0.01" min="0" value="0" class="has-suffix">
+                  <span class="suffix" id="in-payment-fixed-cur">$</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="in-price">판매가</label>
+                <div class="mc-input-wrap">
+                  <span class="prefix" id="in-price-cur">$</span>
+                  <input type="number" id="in-price" inputmode="decimal" step="0.01" min="0" value="29.99" class="has-prefix">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mc-block">
+            <div class="mc-block__head">
+              <h2 class="mc-block__title">2. 원가와 랜디드코스트</h2>
+              <span class="mc-block__hint">상품 + 국제 배송 + 관세 + 수입 부가세</span>
+            </div>
+            <div class="mc-grid">
+              <div class="mc-field">
+                <label for="in-cost-mode">원가 입력 방식</label>
+                <div class="mc-seg" id="in-cost-mode" role="group" aria-label="원가 입력 방식">
+                  <button type="button" data-costmode="krw" class="is-active" aria-pressed="true">원화로 입력</button>
+                  <button type="button" data-costmode="fx" aria-pressed="false">외화로 입력</button>
+                </div>
+              </div>
+              <div class="mc-field" id="in-fx-field">
+                <label for="in-fx">환율 (원 / 1 <span id="in-fx-cur">USD</span>)</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="in-fx" inputmode="numeric" step="1" min="0" value="1450" class="has-suffix">
+                  <span class="suffix">원</span>
+                </div>
+              </div>
+              <div class="mc-field" id="in-cost-krw-field">
+                <label for="in-cost-krw">매입 원가 (원화)</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="in-cost-krw" inputmode="numeric" step="1" min="0" value="12000" class="has-suffix">
+                  <span class="suffix">원</span>
+                </div>
+              </div>
+              <div class="mc-field" id="in-cost-fx-field" hidden>
+                <label for="in-cost-fx">매입 원가 (외화)</label>
+                <div class="mc-input-wrap">
+                  <span class="prefix" id="in-cost-fx-cur">$</span>
+                  <input type="number" id="in-cost-fx" inputmode="decimal" step="0.01" min="0" value="8" class="has-prefix">
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="in-ship">국제 배송비 (개당)</label>
+                <div class="mc-input-wrap">
+                  <span class="prefix" id="in-ship-cur2">$</span>
+                  <input type="number" id="in-ship" inputmode="decimal" step="0.01" min="0" value="4.5" class="has-prefix">
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="in-duty">관세율</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="in-duty" inputmode="decimal" step="0.1" min="0" max="100" value="0" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="in-import-vat">수입 부가세율</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="in-import-vat" inputmode="decimal" step="0.1" min="0" max="100" value="0" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+                <label class="mc-check" for="in-import-refund"><input type="checkbox" id="in-import-refund" checked> 수입 부가세 환급 가능</label>
+              </div>
+            </div>
+            <p class="mc-field-note">관세·수입 부가세는 국가·품목(HS코드)별로 다릅니다. 모르면 0으로 두고 보수적으로 잡으려면 관세율을 넣으세요.</p>
+          </div>
+
+          <div class="mc-block">
+            <div class="mc-block__head">
+              <h2 class="mc-block__title">3. 광고·반품·목표</h2>
+              <span class="mc-block__hint">반품 손실은 반품 1건당 금액으로</span>
+            </div>
+            <div class="mc-grid mc-grid--3">
+              <div class="mc-field">
+                <label for="in-ad-mode">광고비 입력 방식</label>
+                <div class="mc-seg" id="in-ad-mode" role="group" aria-label="광고비 입력 방식">
+                  <button type="button" data-admode="fixed" aria-pressed="false">건당</button>
+                  <button type="button" data-admode="percent" class="is-active" aria-pressed="true">매출 %</button>
+                </div>
+                <div class="mc-input-wrap" style="margin-top:6px;">
+                  <input type="number" id="in-ad" inputmode="decimal" step="0.01" min="0" value="10" class="has-suffix" aria-label="광고비">
+                  <span class="suffix" id="in-ad-suffix">%</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="in-return-rate">반품률</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="in-return-rate" inputmode="decimal" step="0.1" min="0" max="100" value="4" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+              <div class="mc-field">
+                <label for="in-return-loss">반품 1건당 손실</label>
+                <div class="mc-input-wrap">
+                  <span class="prefix" id="in-return-loss-cur">$</span>
+                  <input type="number" id="in-return-loss" inputmode="decimal" step="0.01" min="0" value="9.5" class="has-prefix">
+                </div>
+              </div>
+              <div class="mc-field mc-field--wide">
+                <label for="in-target">목표 마진율 (판매가 대비)</label>
+                <div class="mc-input-wrap">
+                  <input type="number" id="in-target" inputmode="decimal" step="0.5" min="0" max="99" value="20" class="has-suffix">
+                  <span class="suffix">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="mc-actions">
+          <button type="button" class="btn btn--ghost" id="btn-csv"><span aria-hidden="true">⬇</span> 결과 CSV 저장</button>
+          <button type="button" class="btn btn--ghost" id="btn-reset">입력 초기화</button>
+          <button type="button" class="btn" id="btn-print2"><span aria-hidden="true">🖨</span> 리포트 인쇄 / PDF</button>
+        </div>
+
+        <!-- 업셀 배너 -->
+        <aside class="promo" aria-label="셀러 마진 키트 안내">
+          <p class="promo__label">함께 쓰는 자료</p>
+          <p class="promo__title">Seller Margin &amp; Sourcing Kit</p>
+          <p class="promo__text">이 계산기와 같은 기준(수수료·부가세·반품·랜디드코스트)으로 만든 <strong>엑셀 마진 시트 + 소싱 단가 협상 스크립트 + 해외 배송 원가표</strong>입니다. 여러 SKU를 한 번에 비교할 때 쓰세요. 런칭 쿠폰 <span class="promo__code">LAUNCH30</span> 30% 할인.</p>
+          <div class="promo__actions">
+            <a class="btn btn--small" href="https://id7004e.gumroad.com/l/seller-margin-kit?wanted=true&amp;coupon=LAUNCH30" target="_blank" rel="noopener sponsored">할인가로 보기 →</a>
+            <span class="promo__code">id7004e.gumroad.com/l/seller-margin-kit</span>
+          </div>
+        </aside>
+
+        <p class="mc-form-note" style="margin-top:2px;">이 페이지는 Google AdSense 광고로 운영됩니다. 광고는 계산 결과에 영향을 주지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 참고하세요.</p>
+      </div>
+
+      <!-- ================= 결과 ================= -->
+      <aside class="mc-result" aria-label="계산 결과" id="result-panel">
+        <div class="mc-kpis" id="kpi-card">
+          <p class="mc-kpis__label" id="kpi-label">개당 순이익 (세전)</p>
+          <p class="mc-kpis__value" id="kpi-profit">—</p>
+          <p class="mc-kpis__sub" id="kpi-profit-sub"></p>
+          <div class="mc-kpis__row">
+            <div class="mc-kpis__cell"><b id="kpi-margin">—</b><span>마진율 (매출 대비)</span></div>
+            <div class="mc-kpis__cell"><b id="kpi-bep">—</b><span>손익분기 판매가</span></div>
+          </div>
+        </div>
+
+        <div class="mc-warnings" id="warnings" aria-live="polite"></div>
+
+        <div class="mc-card">
+          <p class="mc-card__title">금액 흐름 <span id="breakdown-note"></span></p>
+          <table class="mc-breakdown">
+            <caption>금액 흐름 상세</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col" class="num">금액</th></tr>
+            </thead>
+            <tbody id="breakdown-body"></tbody>
+          </table>
+        </div>
+
+        <div class="mc-card mc-card--extra">
+          <p class="mc-card__title">목표·역산</p>
+          <div class="mc-derive" id="derive"></div>
+        </div>
+
+        <div class="mc-card mc-card--extra">
+          <p class="mc-card__title">계산 기준</p>
+          <p class="mc-field-note" id="basis-note" style="margin:0;"></p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ================= 안내 콘텐츠 ================= -->
+    <article class="mc-doc">
+      <h2 id="how">이 계산기는 이렇게 씁니다</h2>
+      <ol>
+        <li><strong>모드를 고릅니다.</strong> 국내(스마트스토어·쿠팡·오픈마켓·자사몰)는 부가세 10%와 채널 수수료를, 해외(Amazon·Shopify·Gumroad·Etsy)는 랜디드코스트(관세·국제 배송·수입 부가세)를 기준으로 계산합니다.</li>
+        <li><strong>채널을 누릅니다.</strong> 스마트스토어·쿠팡·Amazon FBA 같은 프리셋을 누르면 수수료율 기본값이 들어갑니다. 실제 계약 요율과 다르면 그 숫자만 고치세요.</li>
+        <li><strong>판매가와 원가를 넣습니다.</strong> 국내는 부가세 포함 판매가, 해외는 현지 통화 판매가를 넣습니다. 매입 원가는 원화로 넣고 환율을 지정하면 자동 환산됩니다.</li>
+        <li><strong>광고비·반품률·목표 마진을 넣습니다.</strong> 광고비는 "건당 원" 또는 "매출 %" 중 실제 정산 방식과 가까운 쪽으로 넣으세요. 반품률은 최근 30일 주문 대비 반품 비율이면 충분합니다.</li>
+      </ol>
+      <p>결과 패널에서 <strong>개당 순이익</strong>, <strong>마진율</strong>, <strong>손익분기 판매가</strong>, <strong>목표 마진을 남기는 판매가</strong>를 확인하고, <strong>리포트 인쇄 / PDF</strong>로 남기거나 <strong>CSV</strong>로 내려 엑셀에서 SKU 여러 개를 비교하세요.</p>
+
+      <h2 id="formula">계산식 (그대로 검산할 수 있게 공개합니다)</h2>
+      <h3>국내 모드</h3>
+      <div class="mc-formula">
+공급가액 = 판매가 ÷ 1.1
+매출 부가세 = 판매가 − 공급가액
+수수료 = 판매가 × (채널 수수료율 + 결제 수수료율)
+광고비 = 건당 금액 또는 판매가 × 광고 %
+원가(공급가액) = 매입가 ÷ 1.1  (매입가가 부가세 포함일 때)
+순이익 = 공급가액 − 수수료(부가세 제외) − 광고비(부가세 제외) − 원가(공급가액) − 셀러 배송비(부가세 제외)
+마진율 = 순이익 ÷ 공급가액 × 100
+손익분기 판매가 = (원가 + 배송비 + 광고비) × 1.1 ÷ (1 − 수수료율 − 광고율)
+목표 판매가 = (원가 + 배송비 + 광고비) × 1.1 ÷ (1 − 수수료율 − 광고율 − 목표 마진율)
+기대 순이익 = 순이익 × (1 − 반품률) − 반품 손실 × 반품률
+      </div>
+      <p>부가세는 <strong>매출세액 − 매입세액</strong>(원가·배송비·수수료·광고비의 부가세)으로 따로 계산해 "부가세 납부액"으로 보여 줍니다. 부가세는 사업자에게 통과되는 돈이라 순이익에는 넣지 않고, 대신 현금 흐름에서 빠지는 시점을 확인할 수 있게 표시합니다. 실제 신고는 세무 신고 기간·과세 유형(일반·간이·면세)에 따라 달라지므로, 이 계산기는 <strong>의사결정용 근사치</strong>로 쓰세요.</p>
+
+      <h3>해외 모드</h3>
+      <div class="mc-formula">
+상품 원가(외화) = 매입 원가(원) ÷ 환율
+과세가격 = 상품 원가 + 국제 배송비
+관세 = 과세가격 × 관세율
+수입 부가세 = (과세가격 + 관세) × 수입 부가세율
+랜디드코스트 = 상품 원가 + 국제 배송비 + 관세 + (환급 불가 시 수입 부가세)
+순이익 = 판매가 − 플랫폼 수수료 − 결제 수수료(율 + 고정) − 풀필먼트비 − 광고비 − 랜디드코스트
+손익분기 판매가 = 고정비 ÷ (1 − 플랫폼 수수료율 − 결제 수수료율 − 광고율)
+      </div>
+      <p>수입 부가세를 환급받을 수 있는 구조(예: 수입자로서 사업자등록 후 부가세 신고)라면 체크박스를 켜 두세요. 체크를 끄면 수입 부가세가 원가에 더해져 마진이 그만큼 줄어듭니다.</p>
+
+      <h2 id="when">이럴 때 특히 유용합니다</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>상황별로 확인할 숫자</caption>
+          <thead>
+            <tr><th scope="col">상황</th><th scope="col">확인할 값</th><th scope="col">판단 기준</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>새 상품 판매가를 정할 때</td><td>목표 마진 판매가</td><td>경쟁사 가격이 이 값보다 낮으면 원가·수수료 구조부터 손봐야 합니다.</td></tr>
+            <tr><td>할인 행사를 잡을 때</td><td>손익분기 판매가</td><td>이 아래로 내려가면 판매량이 늘어도 총이익은 줄어듭니다.</td></tr>
+            <tr><td>광고를 켜기 전</td><td>손익분기 ROAS</td><td>실제 ROAS가 이 값 아래면 광고비를 쓰는 만큼 손해입니다.</td></tr>
+            <tr><td>쿠팡·스마트스토어 수수료율 변경</td><td>개당 순이익 차이</td><td>수수료 1%p는 판매가 3만 원 기준 개당 300원입니다.</td></tr>
+            <tr><td>해외 진출 검토</td><td>랜디드코스트, 손익분기 판매가</td><td>현지 경쟁 가격과 비교해 팔 수 있는 가격인지 먼저 봅니다.</td></tr>
+            <tr><td>반품이 늘었을 때</td><td>기대 순이익</td><td>반품률 5%p 상승이 마진율을 몇 %p 깎는지 확인합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="mistakes">셀러가 자주 틀리는 5가지</h2>
+      <ul>
+        <li><strong>부가세를 매출로 착각.</strong> 3만 원 판매의 실제 매출은 27,273원입니다. 부가세 2,727원은 내 돈이 아닙니다.</li>
+        <li><strong>수수료를 원가에만 적용.</strong> 수수료는 판매가에 붙습니다. 판매가를 올리면 수수료도 같이 올라갑니다.</li>
+        <li><strong>광고비를 월 예산으로만 관리.</strong> 광고는 결국 건당 비용입니다. 매출 대비 %로 넣어야 가격 인상·할인 때 마진이 맞습니다.</li>
+        <li><strong>반품을 비용으로 안 넣음.</strong> 반품 1건은 매출 취소 + 회수 배송비 + 재판매 불가 손실이 함께 옵니다.</li>
+        <li><strong>마크업과 마진을 섞음.</strong> 원가 1만 원에 30% 마크업은 판매가 13,000원(마진 23%)입니다. 마진 30%를 원하면 14,286원입니다.</li>
+      </ul>
+
+      <h2 id="guides">실무 가이드 4편</h2>
+      <ul class="cards cards--two">
+        <li><a href="guides/guide-kr-market-fees.html"><strong>국내 오픈마켓 수수료·부가세</strong><span>스마트스토어·쿠팡·11번가 수수료 구조와 부가세 10%를 넣은 실수령 계산.</span></a></li>
+        <li><a href="guides/guide-amazon-landed-cost.html"><strong>아마존 랜디드코스트</strong><span>Referral fee·FBA fee·관세·수입 부가세를 한 줄씩 계산하는 법.</span></a></li>
+        <li><a href="guides/guide-breakeven-ads.html"><strong>손익분기와 ROAS</strong><span>광고를 켜도 되는지 판단하는 손익분기 ROAS 공식과 예시.</span></a></li>
+        <li><a href="guides/guide-target-margin.html"><strong>목표 마진 역산</strong><span>마크업과 마진의 차이, 목표 마진에서 판매가를 거꾸로 뽑는 법.</span></a></li>
+      </ul>
+
+      <h2 id="faq">자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>계산 결과가 실제 정산 금액과 조금 다릅니다.</summary>
+          <div>
+            <p>수수료율은 카테고리·계약·프로모션에 따라 달라지고, 카드 할인·쿠폰·포인트 적립 부담도 채널마다 다릅니다. 이 도구는 <strong>공개된 일반 요율</strong>을 기본값으로 넣었으니, 실제 정산서에 찍힌 수수료율을 입력하면 오차가 줄어듭니다. 정산서의 "수수료" 금액을 판매가로 나누면 내 실효 수수료율이 나옵니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>부가세를 순이익에서 왜 빼지 않나요?</summary>
+          <div>
+            <p>부가세는 고객에게 받아 나라에 내는 돈이므로 매출이 아닙니다. 그래서 순이익은 부가세 제외(공급가액) 기준으로 계산하고, 부가세 납부액은 따로 보여 줍니다. 다만 간이과세자·면세 사업자라면 매입세액 공제가 없어 실제 부담이 달라지므로, 그 경우 원가를 부가세 포함으로 두고 계산하는 편이 보수적입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>반품률은 어디서 확인하나요?</summary>
+          <div>
+            <p>스마트스토어·쿠팡 판매자센터의 반품·취소 통계에서 최근 30~90일 <strong>반품 건수 ÷ 배송 완료 건수</strong>로 구하면 됩니다. 카테고리 평균은 의류·신발이 높고(10~30%), 생활용품·식품은 낮습니다(1~5%). 처음이라면 5%로 두고 시작하세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>해외 판매에서 관세율은 어떻게 넣나요?</summary>
+          <div>
+            <p>HS코드로 품목을 분류한 뒤 해당 국가의 실행세율을 넣습니다. 미국은 소액 면세(de minimis) 제도가 최근 크게 바뀌어 품목·발송국에 따라 달라졌으니, 보수적으로 잡으려면 0%가 아니라 실제 적용될 세율을 넣는 편이 안전합니다. EU는 부가세(VAT) 20~27%, 영국은 20% 수준입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>입력한 정보가 서버로 올라가나요?</summary>
+          <div>
+            <p>아니요. 모든 계산은 브라우저에서 이루어지고, 입력값은 이 기기의 localStorage에만 저장됩니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>에 정리했습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>여러 상품을 한 번에 비교할 수 있나요?</summary>
+          <div>
+            <p>화면에서는 한 번에 한 상품을 계산합니다. 대신 <strong>결과 CSV 저장</strong>으로 내려 엑셀에서 SKU별로 붙여 비교하거나, 아래 마진 키트(엑셀 시트)를 쓰면 여러 SKU를 한 표에서 비교할 수 있습니다.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+  </div>
+
+  <!-- 모바일 하단 요약 바 -->
+  <div class="mc-mobile-bar" id="mobile-bar" aria-hidden="true">
+    <span class="mc-mobile-bar__item"><span>개당 순이익</span><b id="bar-profit">—</b></span>
+    <span class="mc-mobile-bar__item"><span>마진율</span><b id="bar-margin">—</b></span>
+    <a class="mc-mobile-bar__link" href="#result-panel">결과 보기</a>
+  </div>
+
+  <!-- 인쇄/PDF 전용 리포트 -->
+  <div id="print-report" aria-hidden="true">
+    <h1>MarginCraft 마진 계산 리포트</h1>
+    <p class="rp-meta" id="rp-meta"></p>
+    <div class="rp-kpi" id="rp-kpi"></div>
+    <h2>입력값</h2>
+    <table id="rp-inputs"><tbody></tbody></table>
+    <h2>계산 결과</h2>
+    <table id="rp-results"><tbody></tbody></table>
+    <p class="rp-note" id="rp-note"></p>
+    <p class="rp-foot">MarginCraft · https://id7004e.github.io/story/margincraft/ · 계산 결과는 의사결정 참고용 근사치이며, 실제 정산·세무 신고는 채널 정산서와 세무 전문가 확인을 우선하세요.</p>
+  </div>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div>
+        <p class="site-foot__brand">MarginCraft</p>
+        <p>국내·해외 셀러를 위한 무료 마진·랜디드코스트 계산기.<br>회원가입 없이 브라우저에서 동작하며, 입력값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div>
+        <p class="site-foot__title">도구</p>
+        <ul>
+          <li><a href="index.html">국내 마진 계산기</a></li>
+          <li><a href="index.html">해외 랜디드코스트</a></li>
+          <li><a href="guides/guide-breakeven-ads.html">손익분기 ROAS</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-foot__title">가이드</p>
+        <ul>
+          <li><a href="guides/guide-kr-market-fees.html">국내 수수료·부가세</a></li>
+          <li><a href="guides/guide-amazon-landed-cost.html">아마존 랜디드코스트</a></li>
+          <li><a href="guides/guide-breakeven-ads.html">손익분기·ROAS</a></li>
+          <li><a href="guides/guide-target-margin.html">목표 마진 역산</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-foot__title">사이트</p>
+        <ul>
+          <li><a href="about.html">소개</a></li>
+          <li><a href="terms.html">이용약관</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="mailto:id7004e@gmail.com">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-foot__legal">© 2026 MarginCraft · 문의 id7004e@gmail.com · 이 사이트의 계산 결과는 매출·원가·수수료 구조를 단순화한 참고 자료이며, 세무·법률 판단은 전문가에게 확인하세요. 요율·관세율은 변경될 수 있습니다.</p>
+  </footer>
+
+  <script src="js/calc.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

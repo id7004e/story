@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>손익분기 판매가와 ROAS 계산 — 광고를 켜도 되는지 판단하는 법 | MarginCraft</title>
+  <meta name="description" content="공헌이익, 손익분기 판매가, 손익분기 ROAS를 구하는 공식과 실제 예시. 판매가 29,900원 상품에서 광고비 상한이 13,468원인 이유와 ROAS 200%가 적자인 이유를 표로 정리했습니다.">
+  <link rel="canonical" href="https://id7004e.github.io/story/margincraft/guides/guide-breakeven-ads.html">
+  <meta name="theme-color" content="#0f5148">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="손익분기 판매가와 ROAS 계산">
+  <meta property="og:description" content="광고를 켜기 전에 알아야 할 손익분기 ROAS. 계산 공식과 예시로 정리했습니다.">
+  <meta property="og:url" content="https://id7004e.github.io/story/margincraft/guides/guide-breakeven-ads.html">
+  <meta property="og:site_name" content="MarginCraft">
+  <meta name="twitter:card" content="summary">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5422876102529262" crossorigin="anonymous"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f5148'/%3E%3Cpath d='M16 44l9-13 7 8 15-19' stroke='%23ffffff' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-head">
+    <div class="site-head__inner">
+      <a class="brand" href="../index.html" aria-label="MarginCraft 홈">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__text">
+          <span class="brand__name">MarginCraft</span>
+          <span class="brand__tag">셀러 마진 · 랜디드코스트</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">마진 계산기</a>
+        <div class="nav-item">
+          <a class="nav-item__link" href="index.html" aria-haspopup="true">가이드 <span class="caret" aria-hidden="true">▾</span></a>
+          <div class="nav-sub">
+            <a href="guide-kr-market-fees.html">국내 수수료·부가세</a>
+            <a href="guide-amazon-landed-cost.html">아마존 랜디드코스트</a>
+            <a href="guide-breakeven-ads.html" aria-current="page">손익분기·ROAS</a>
+            <a href="guide-target-margin.html">목표 마진 역산</a>
+          </div>
+        </div>
+        <a href="../about.html">소개</a>
+        <a href="../terms.html">이용약관</a>
+        <a href="../privacy.html">개인정보</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="article" id="main">
+      <p class="crumb"><a href="../index.html">MarginCraft</a> <span aria-hidden="true">›</span> <a href="index.html">가이드</a> <span aria-hidden="true">›</span> 손익분기·ROAS</p>
+
+      <h1>손익분기 판매가와 ROAS — 광고를 켜도 되는지 판단하는 법</h1>
+      <p class="lede">"ROAS 300% 나왔어요"라는 말은 그 자체로는 좋은 소식도 나쁜 소식도 아닙니다. ROAS는 매출 대비 광고비일 뿐이고, 손익은 상품의 공헌이익이 결정합니다. 이 글은 <strong>광고비 상한</strong>과 <strong>손익분기 ROAS</strong>를 구해, 광고를 켤지 말지 숫자로 판단하는 방법을 정리합니다.</p>
+      <p class="meta-line">2026년 12월 16일 · 읽는 시간 약 9분 · MarginCraft 편집팀</p>
+
+      <div class="summary-box summary-box--en">
+        <h2>In English</h2>
+        <p><strong>A sale can be profitable or not depending only on what is left before ads.</strong> Take net revenue (VAT excluded), subtract fees, product cost, and shipping — the remainder is the maximum you can spend on advertising per order. Divide revenue by that number and you get your break-even ROAS. In the example below a ₩29,900 item leaves ₩13,468 before ads, so break-even ROAS is 2.02: at ROAS 2.0 you lose ₩123 per order, at ROAS 3.0 you keep ₩4,407.</p>
+      </div>
+
+      <h2 id="contribution">1. 공헌이익 — 광고 전에 남는 돈</h2>
+      <p>공헌이익(Contribution Margin)은 매출에서 <strong>변동비</strong>를 뺀 금액입니다. 여기서 말하는 변동비는 판매가 일어날 때마다 따라붙는 비용, 즉 수수료·원가·배송비입니다. 광고비는 이 공헌이익 <em>안에서</em> 써야 합니다.</p>
+      <div class="mc-formula" style="background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.9;overflow-x:auto;">
+공헌이익 = 공급가액(매출) − 채널·결제 수수료 − 매입 원가 − 셀러 배송비
+허용 광고비 = 공헌이익
+      </div>
+      <p>판매가 29,900원, 원가 11,000원(부가세 포함), 무료배송 3,000원, 수수료 3.63%인 상품을 계산해 봅니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>공헌이익 계산</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="num">금액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>공급가액(매출)</td><td class="num">27,182원</td></tr>
+            <tr><td>− 수수료(부가세 제외)</td><td class="num">−987원</td></tr>
+            <tr><td>− 매입 원가(공급가액)</td><td class="num">−10,000원</td></tr>
+            <tr><td>− 셀러 배송비(부가세 제외)</td><td class="num">−2,727원</td></tr>
+            <tr><td><strong>공헌이익 = 허용 광고비</strong></td><td class="num"><strong>13,468원</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>이 상품은 <strong>건당 광고비 13,468원까지는 손해가 아니고, 그 이상은 손해</strong>입니다. 이 한 줄이 광고 판단의 전부입니다.</p>
+
+      <h2 id="roas">2. 손익분기 ROAS 구하기</h2>
+      <p>ROAS는 <strong>매출 ÷ 광고비</strong>입니다. 손익분기 ROAS는 광고비가 공헌이익과 같아지는 지점이므로, 매출을 공헌이익으로 나눈 값입니다.</p>
+      <div class="mc-formula" style="background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.9;overflow-x:auto;">
+손익분기 ROAS = 매출 ÷ 허용 광고비
+              = 27,182 ÷ 13,468 = 2.02배 (202%)
+      </div>
+      <p>즉 이 상품은 <strong>ROAS 202%가 손익분기선</strong>입니다. ROAS가 202%보다 높으면 이익, 낮으면 손실입니다. 흔히 "ROAS 300%는 괜찮다"고 말하지만, 마진이 얇은 상품은 300%에서도 적자입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>ROAS에 따른 건당 손익 (매출 27,182원, 허용 광고비 13,468원)</caption>
+          <thead>
+            <tr><th scope="col" class="num">ROAS</th><th scope="col" class="num">건당 광고비</th><th scope="col" class="num">건당 손익</th><th scope="col" class="num">마진율</th><th scope="col">판단</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">150%</td><td class="num">18,121원</td><td class="num">−4,653원</td><td class="num">−17.1%</td><td>팔수록 손해</td></tr>
+            <tr><td class="num">200%</td><td class="num">13,591원</td><td class="num">−123원</td><td class="num">−0.5%</td><td>손익분기 바로 아래</td></tr>
+            <tr><td class="num">250%</td><td class="num">10,873원</td><td class="num">+2,595원</td><td class="num">+9.5%</td><td>간신히 이익</td></tr>
+            <tr><td class="num">300%</td><td class="num">9,061원</td><td class="num">+4,407원</td><td class="num">+16.2%</td><td>안정권</td></tr>
+            <tr><td class="num">500%</td><td class="num">5,436원</td><td class="num">+8,031원</td><td class="num">+29.5%</td><td>광고 효율 양호</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout callout--warn">
+        <strong>ROAS 200%가 적자인 이유</strong>
+        <p>매출 27,182원에 광고비를 13,591원 쓰면 공헌이익 13,468원보다 123원 많습니다. 즉 <strong>광고로 판매를 늘릴수록 123원씩 손해</strong>가 납니다. 판매량이 늘어 총매출이 커져도 적자 폭은 같이 커집니다.</p>
+      </div>
+
+      <h2 id="bep">3. 손익분기 판매가 — 할인선을 정하는 기준</h2>
+      <p>손익분기 판매가는 이익이 0이 되는 가격입니다. 할인 행사나 쿠폰을 설계할 때 "어디까지 내려갈 수 있나"의 절대선입니다.</p>
+      <div class="mc-formula" style="background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.9;overflow-x:auto;">
+손익분기 판매가 = (원가 + 배송비 + 광고비) × 1.1 ÷ (1 − 수수료율 − 광고율)
+               = (10,000 + 2,727 + 0) × 1.1 ÷ (1 − 0.0363) = 15,322원
+      </div>
+      <p>이 상품은 15,322원까지 내려가면 이익이 0입니다. 29,900원에서 49% 할인한 셈인데, 실제로 49% 할인을 하면 판매량이 늘어도 총이익은 늘지 않습니다. 반품률까지 넣으면 손익분기선은 15,685원으로 올라갑니다.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>할인율별 건당 손익 (광고비 매출 5% 기준)</caption>
+          <thead>
+            <tr><th scope="col" class="num">판매가</th><th scope="col" class="num">할인율</th><th scope="col" class="num">건당 손익</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">29,900원</td><td class="num">0%</td><td class="num">12,109원</td></tr>
+            <tr><td class="num">26,900원</td><td class="num">10%</td><td class="num">9,617원</td></tr>
+            <tr><td class="num">23,900원</td><td class="num">20%</td><td class="num">7,125원</td></tr>
+            <tr><td class="num">20,900원</td><td class="num">30%</td><td class="num">4,633원</td></tr>
+            <tr><td class="num">15,322원</td><td class="num">49%</td><td class="num">0원</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="order">4. 광고를 켜기 전 판단 순서</h2>
+      <ol class="steps">
+        <li>
+          <strong>공헌이익을 먼저 계산한다</strong>
+          <p>수수료·원가·배송비를 뺀 금액이 플러스인지 확인합니다. 마이너스라면 광고를 켜는 순간 적자가 확정됩니다. <a href="../index.html">MarginCraft</a>에서 판매가·원가·수수료만 넣으면 바로 나옵니다.</p>
+        </li>
+        <li>
+          <strong>손익분기 ROAS를 구한다</strong>
+          <p>매출 ÷ 공헌이익. 이 값이 목표 ROAS보다 높으면, 그 채널의 광고는 구조적으로 손해입니다. 예를 들어 손익분기 ROAS가 400%인데 채널 평균 ROAS가 300%라면 광고를 켜지 않는 편이 낫습니다.</p>
+        </li>
+        <li>
+          <strong>광고비 상한을 정하고 캠페인에 건다</strong>
+          <p>"일 예산 5만 원"이 아니라 "건당 광고비 13,468원 이하"로 관리합니다. 전환당 비용(CPA)이 이 값을 넘으면 입찰가를 낮추거나 상품가·원가를 다시 봐야 합니다.</p>
+        </li>
+        <li>
+          <strong>반품률과 함께 본다</strong>
+          <p>광고로 유입된 주문은 반품률이 더 높은 경향이 있습니다. 반품률 5%를 넣으면 기대 순이익이 12,109원에서 11,217원으로 줄어듭니다. 광고 판단은 반품 반영 수치로 하는 것이 안전합니다.</p>
+        </li>
+      </ol>
+
+      <h2 id="faq">5. 자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>ROAS와 마진율은 어떻게 다른가요?</summary>
+          <div><p>ROAS는 매출 대비 광고비 비율(매출÷광고비)이고, 마진율은 매출 대비 이익 비율입니다. ROAS는 광고 효율만 말해 주고, 그 상품이 남는 장사인지는 말해 주지 않습니다. 그래서 둘을 함께 봐야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>손익분기 ROAS가 100%보다 낮을 수 있나요?</summary>
+          <div><p>가능합니다. 공헌이익이 매출보다 큰 경우는 없으므로 이론상 손익분기 ROAS는 100% 이상입니다. 다만 매출을 부가세 포함 판매가로 계산하면 값이 조금 달라 보입니다. 이 사이트는 부가세 제외 매출로 계산합니다.</p></div>
+        </details>
+        <details>
+          <summary>광고비를 매출 %로 넣을 때와 건당 금액으로 넣을 때 차이가 있나요?</summary>
+          <div><p>같은 판매가에서는 순이익이 같습니다. 다만 손익분기 판매가는 달라집니다. 매출 % 방식은 가격을 올리면 광고비도 함께 올라가고, 건당 방식은 고정입니다. 실제 정산 방식과 가까운 쪽을 쓰세요.</p></div>
+        </details>
+        <details>
+          <summary>쿠팡·네이버 광고는 어떤 기준으로 봐야 하나요?</summary>
+          <div><p>플랫폼이 보고하는 ROAS는 보통 부가세 포함 매출 기준입니다. 손익분기 ROAS를 계산할 때 기준을 맞춰야 합니다. 이 계산기는 부가세 제외 매출 기준이므로, 플랫폼 ROAS보다 약 10% 높게 나오는 것이 정상입니다.</p></div>
+        </details>
+      </div>
+
+      <div class="cta">
+        <h2>내 상품의 손익분기 ROAS 확인하기</h2>
+        <p>판매가·원가·수수료를 넣으면 공헌이익, 손익분기 ROAS, 광고 허용 한도가 함께 나옵니다.</p>
+        <a class="btn" href="../index.html">마진 계산기 열기 →</a>
+        <a class="btn btn--ghost" href="guide-target-margin.html">목표 마진 역산 가이드</a>
+      </div>
+
+      <h2 id="related">함께 읽으면 좋은 글</h2>
+      <ul class="cards">
+        <li><a href="guide-kr-market-fees.html"><strong>국내 수수료·부가세</strong><span>수수료가 마진을 어떻게 깎는지 채널별로.</span></a></li>
+        <li><a href="guide-target-margin.html"><strong>목표 마진 역산</strong><span>원하는 마진에서 판매가를 거꾸로 계산.</span></a></li>
+        <li><a href="guide-amazon-landed-cost.html"><strong>아마존 랜디드코스트</strong><span>해외 광고도 결국 원가 구조가 결정합니다.</span></a></li>
+      </ul>
+    </main>
+
+    <aside class="toc" aria-label="목차">
+      <p class="toc__title">이 페이지</p>
+      <ol>
+        <li><a href="#contribution">1. 공헌이익</a></li>
+        <li><a href="#roas">2. 손익분기 ROAS</a></li>
+        <li><a href="#bep">3. 손익분기 판매가</a></li>
+        <li><a href="#order">4. 광고 판단 순서</a></li>
+        <li><a href="#faq">5. FAQ</a></li>
+      </ol>
+      <p class="toc__foot">무료 도구 · <a href="../index.html">손익분기 계산기</a></p>
+    </aside>
+  </div>
+
+  <footer class="site-foot">
+    <div class="site-foot__inner">
+      <div>
+        <p class="site-foot__brand">MarginCraft</p>
+        <p>국내·해외 셀러를 위한 무료 마진·랜디드코스트 계산기.<br>회원가입 없이 브라우저에서만 동작하며, 입력값은 서버로 전송되지 않습니다.</p>
+      </div>
+      <div>
+        <p class="site-foot__title">도구</p>
+        <ul>
+          <li><a href="../index.html">국내 마진 계산기</a></li>
+          <li><a href="../index.html">해외 랜디드코스트</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-foot__title">가이드</p>
+        <ul>
+          <li><a href="guide-kr-market-fees.html">국내 수수료·부가세</a></li>
+          <li><a href="guide-amazon-landed-cost.html">아마존 랜디드코스트</a></li>
+          <li><a href="guide-breakeven-ads.html">손익분기·ROAS</a></li>
+          <li><a href="guide-target-margin.html">목표 마진 역산</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="site-foot__title">사이트</p>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="mailto:id7004e@gmail.com">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="site-foot__legal">© 2026 MarginCraft · 문의 id7004e@gmail.com · 수수료율·세율은 변경될 수 있으며, 이 글은 일반적인 참고 자료입니다.</p>
+  </footer>
+</body>
+</html>
