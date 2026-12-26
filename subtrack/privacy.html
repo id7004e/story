@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SubTrack 구독·고정비 관리 개인정보처리방침 · Privacy Policy</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #F5F3FB; color: #17152B;
+         font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 44px 22px 80px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.4px; }
+  h2 { font-size: 18px; margin: 32px 0 8px; color: #3F2DB5; }
+  .sub { color: #5C5A78; font-size: 14px; margin: 0 0 26px; }
+  .box { background: #fff; border: 1px solid #E2DFF2; border-radius: 14px; padding: 18px 20px; margin: 18px 0; }
+  code { background: #ECE8FD; padding: 1px 6px; border-radius: 5px; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 15px; }
+  th, td { border: 1px solid #E2DFF2; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #FAF9FE; }
+  hr { border: none; border-top: 1px solid #E2DFF2; margin: 46px 0; }
+  .en { color: #334155; }
+  a { color: #3F2DB5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>SubTrack 구독·고정비 관리 개인정보처리방침</h1>
+  <p class="sub">시행일 2026년 12월 26일 · 버전 1.0.0 · 개발자 7004E (id7004e@gmail.com)</p>
+
+  <div class="box">
+    <strong>요약</strong>
+    <p style="margin:8px 0 0">SubTrack(서브트랙)은 <b>계정도, 로그인도, 개발자 서버도 없습니다.</b>
+    직접 등록한 구독·고정비(이름, 금액, 통화, 결제 주기, 시작일, 카테고리, 사용 빈도, 메모)와 설정(언어·테마·표시 통화·환율·알림)은
+    <b>사용자 기기 안에만</b> 저장되며 어떤 서버로도 전송되지 않습니다. 은행·카드 계좌 연동은 없습니다.
+    다만 앱에 포함된 <b>Google AdMob 광고</b>와 <b>Google Play 결제</b>가 각각의 목적을 위해 일부 정보를 처리합니다(아래 3·4항).
+    갱신 알림은 기기 안에서만 예약·발송되는 로컬 알림입니다(2항).</p>
+  </div>
+
+  <h2>1. 앱이 처리하는 데이터와 보관</h2>
+  <table>
+    <tr><th>데이터</th><th>처리 방식</th><th>보관</th></tr>
+    <tr><td>구독·고정비 항목(이름, 금액, 통화, 결제 주기, 시작일/다음 결제일, 카테고리, 사용 빈도, 알림 사용 여부, 메모)</td><td>사용자가 직접 입력 · 월/연 환산·다음 갱신일 계산은 기기에서 즉시</td><td>기기 앱 저장소(localStorage)에만 보관</td></tr>
+    <tr><td>설정(언어, 테마, 표시 통화, 환율, 알림 시점·켜짐 여부)</td><td>화면 표시·환산에 사용</td><td>기기 앱 저장소</td></tr>
+    <tr><td>구매 상태(광고 제거·Pro 평생·Pro 연 구독 여부, 만료 시각)</td><td>기능 잠금 해제 확인</td><td>기기 앱 저장소(SharedPreferences)</td></tr>
+    <tr><td>갱신 알림 예약 목록(알림 시각, 제목, 내용)</td><td>기기 알림 예약(AlarmManager)</td><td>기기 앱 저장소 · 알림이 울리면 삭제</td></tr>
+    <tr><td>CSV·텍스트 요약</td><td>사용자가 내보내기를 누를 때 기기에서 생성</td><td>공유 대상 앱으로만 전달(앱이 서버에 업로드하지 않음)</td></tr>
+    <tr><td>광고 상호작용 횟수(전면 광고 빈도 제한용)</td><td>무광고 횟수·간격 계산</td><td>기기 앱 저장소</td></tr>
+  </table>
+  <p>위 데이터는 <b>개발자에게 전송되지 않습니다.</b> 앱에는 회원가입·로그인·클라우드 동기화 기능이 없습니다.
+  금액·환율·갱신일은 사용자가 입력한 값이며 실제 청구 금액·일정과 다를 수 있습니다.</p>
+
+  <h2>2. 갱신 알림(로컬 알림)</h2>
+  <p>Pro 이용 중이고 알림을 켠 경우, 앱은 다음 갱신일 <b>3일 전·1일 전 오전 9시</b>(기기 로컬 시각)에 알림을 울리도록
+  <b>기기 안에서만</b> 예약합니다. 알림은 Android 알림 권한(Android 13 이상은 사용자 동의)이 있어야 표시되며,
+  기기를 재부팅하면 앱이 저장된 예약 목록을 다시 잡습니다. 알림 발송을 위해 별도의 푸시 서버나 계정을 사용하지 않습니다.
+  알림은 설정에서 끄거나, 구독별로 끄거나, 앱 데이터를 삭제하면 예약이 모두 취소됩니다.</p>
+
+  <h2>3. 제3자(광고) 데이터 처리 — Google AdMob</h2>
+  <p>앱에는 Google AdMob 광고가 포함되어 있습니다. 광고는 <b>구독 목록·통계 화면 하단 배너</b>와,
+  구독을 저장하거나 CSV·텍스트 공유를 마친 뒤 조건을 만족할 때만 표시되는 전면 광고로 제공됩니다.
+  구독 입력·편집 시트, 설정, Pro 화면에는 광고가 없습니다. AdMob은 광고 제공·측정을 위해 다음 정보를 수집·이용할 수 있습니다.</p>
+  <table>
+    <tr><th>항목</th><th>목적</th><th>처리 주체</th></tr>
+    <tr><td>기기 또는 기타 ID(광고 ID)</td><td>광고 게재·빈도 제한·측정</td><td>Google LLC (AdMob)</td></tr>
+    <tr><td>대략적 위치(IP 기반)</td><td>지역에 맞는 광고 제공</td><td>Google LLC</td></tr>
+    <tr><td>앱 상호작용(광고 노출·클릭)</td><td>광고 성과 측정</td><td>Google LLC</td></tr>
+    <tr><td>진단 정보(크래시·성능)</td><td>서비스 개선</td><td>Google LLC</td></tr>
+  </table>
+  <p>유럽경제지역(EEA)·영국 등에서는 Google UMP 동의 양식으로 광고 동의를 먼저 확인합니다.
+  AdMob의 데이터 처리에 대해서는 <a href="https://policies.google.com/privacy" rel="noopener">Google 개인정보처리방침</a>과
+  <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google 파트너 사이트 정책</a>을 참고하세요.
+  광고 ID는 기기 설정(설정 → Google → 광고)에서 재설정하거나 삭제할 수 있으며 맞춤 광고를 끌 수 있습니다.
+  "광고 제거" 또는 Pro를 구매하면 앱은 더 이상 광고를 요청하지 않습니다.</p>
+
+  <h2>4. 인앱 결제 — Google Play</h2>
+  <p>앱은 Google Play 결제로 처리되는 다음 상품을 제공합니다.</p>
+  <table>
+    <tr><th>상품 ID</th><th>유형</th><th>내용</th></tr>
+    <tr><td><code>remove_ads</code></td><td>1회성</td><td>모든 광고 제거(무료 기능·구독 5개 한도는 그대로)</td></tr>
+    <tr><td><code>pro_lifetime</code></td><td>1회성</td><td>Pro 평생 — 구독 무제한, 갱신 알림, CSV 내보내기, 광고 제거</td></tr>
+    <tr><td><code>pro_yearly</code></td><td>연 정기 결제</td><td>Pro 1년 — 첫 구독 7일 무료 체험(오퍼가 제공되는 경우)</td></tr>
+  </table>
+  <p>카드 정보 등 결제 수단 정보는 Google이 처리하며 SubTrack은 이를 받거나 저장하지 않습니다.
+  구매 여부와 구독 만료 시각만 기기에 저장되며, Google 계정에 남은 구매 기록으로 앱을 다시 설치한 뒤 "구매 복원"을 사용할 수 있습니다.
+  정기 결제는 Play 스토어 → 프로필 → 결제 및 정기 결제 → 정기 결제에서 해지할 수 있고, 해지해도 결제 기간이 끝날 때까지 Pro가 유지됩니다.
+  무료 체험이 시작되면 종료 전에 Play가 알려 주며, 체험 기간이 끝나기 전에 해지하면 요금이 청구되지 않습니다. 환불은 Google Play 정책을 따릅니다.</p>
+
+  <h2>5. 앱이 요청하는 권한</h2>
+  <ul>
+    <li><b>인터넷(INTERNET)</b> — 광고(AdMob) 표시와 인앱 결제 확인에만 사용합니다. 장부 계산에는 사용하지 않습니다.</li>
+    <li><b>알림(POST_NOTIFICATIONS)</b> — Pro 갱신 알림을 표시하기 위해서만 사용하며, 사용자가 동의한 경우에만 동작합니다.</li>
+    <li><b>부팅 완료 수신(RECEIVE_BOOT_COMPLETED)</b> — 재부팅 후 예약된 갱신 알림을 다시 잡기 위해서만 사용합니다.</li>
+    <li>광고 SDK가 합치는 권한(네트워크 상태, 광고 ID, 앱 세트 등)은 Google 광고 SDK가 사용합니다.</li>
+    <li>저장소·카메라·연락처·위치·계좌 정보 권한은 <b>요청하지 않습니다.</b> CSV·텍스트 파일은 사용자가 누를 때만 만들어 공유 대상 앱으로 전달합니다.</li>
+  </ul>
+
+  <h2>6. 금융 서비스 아님 · 은행 연동 없음</h2>
+  <p>SubTrack은 사용자가 직접 기록하는 <b>구독·고정비 장부</b>입니다. 은행·카드 계좌 연동, 송금·결제 대행, 개인 대출·신용 평가·투자·암호화폐·
+  보험 중개 기능을 제공하지 않습니다. 결제를 대신 취소·해지하지도 않습니다. 금액·환율·갱신일은 사용자가 입력한 값이며,
+  실제 청구는 각 서비스 사업자에게 확인하세요. 환율은 기준일 시점의 참고값으로 고정되어 있고 자동 갱신되지 않으며 사용자가 직접 수정합니다.</p>
+
+  <h2>7. 보관 기간과 삭제</h2>
+  <ul>
+    <li>구독 데이터·설정은 설정 → "구독 데이터 초기화"로 지울 수 있고, 기기 설정에서 앱 데이터를 삭제하거나 앱을 삭제해도 사라집니다.</li>
+    <li>앱을 삭제하면 기기에 저장된 모든 데이터와 예약된 알림이 삭제됩니다. 구매 기록은 Google 계정에 남습니다.</li>
+  </ul>
+
+  <h2>8. 아동</h2>
+  <p>SubTrack은 아동을 대상으로 하지 않으며 아동의 개인정보를 알면서 수집하지 않습니다. 앱은 만 18세 이상 사용자를 대상으로 합니다.</p>
+
+  <h2>9. 국외 이전</h2>
+  <p>장부 데이터는 국외로 이전되지 않습니다. 광고·결제 관련 정보는 Google의 글로벌 인프라를 통해 처리될 수 있으며 이는 Google의 정책을 따릅니다.</p>
+
+  <h2>10. 변경</h2>
+  <p>방침이 바뀌면 이 페이지에 시행일과 함께 게시합니다. 중요한 변경은 앱 업데이트 노트에도 표시합니다.</p>
+
+  <h2>11. 문의</h2>
+  <p>7004E · <a href="mailto:id7004e@gmail.com">id7004e@gmail.com</a></p>
+
+  <hr>
+
+  <h1 class="en">Privacy Policy (English)</h1>
+  <p class="sub en">Effective December 26, 2026 · Version 1.0.0 · Developer 7004E (id7004e@gmail.com)</p>
+
+  <div class="box">
+    <strong>Summary</strong>
+    <p style="margin:8px 0 0">SubTrack has <b>no account, no login and no developer server.</b> The subscriptions and fixed bills you enter
+    (name, amount, currency, billing cycle, start date, category, usage frequency, note) and your settings (language, theme, display currency,
+    exchange rates, reminders) stay <b>on your device</b> and are never uploaded. There is no bank or card linking. The app does include
+    <b>Google AdMob</b> advertising and <b>Google Play</b> billing, which process limited data for their own purposes (sections 3–4).
+    Renewal reminders are local notifications scheduled on the device only (section 2).</p>
+  </div>
+
+  <h2 class="en">1. Data the app processes</h2>
+  <ul class="en">
+    <li><b>Subscription entries</b> — calculated and stored in the app's local storage on the device.</li>
+    <li><b>Settings and purchase state</b> — stored locally.</li>
+    <li><b>Reminder schedule</b> (time, title, text) — kept locally for Android's alarm manager and removed when the notification fires.</li>
+    <li><b>CSV and text summaries</b> — generated on the device when you tap export and handed only to the app you share them with.</li>
+    <li><b>Ad action counter</b> (interstitial frequency cap) — stored locally.</li>
+  </ul>
+  <p class="en">None of this is sent to the developer. There is no sign-up, login or cloud sync. Amounts, rates and renewal dates are what you enter and may differ from actual charges.</p>
+
+  <h2 class="en">2. Renewal reminders (local notifications)</h2>
+  <p class="en">With Pro and reminders on, the app schedules notifications on the device at 9:00 AM local time, 3 days and 1 day before each renewal.
+  Notifications require the Android notification permission (on Android 13+ you must allow it). After a reboot the app re-arms the saved schedule.
+  No push server or account is used. Turning reminders off, per-subscription reminders off, or clearing app data cancels all schedules.</p>
+
+  <h2 class="en">3. Third-party advertising — Google AdMob</h2>
+  <p class="en">The app shows Google AdMob ads: a bottom banner on the subscription list and stats screens only, and an interstitial only after
+  saving a subscription or finishing a CSV/text share (first two actions ad-free, then once every third action, minimum 150-second interval).
+  There are no ads on the add/edit sheet, settings or Pro screens. AdMob may collect and use device or other ID (advertising ID), approximate
+  location (IP-based), app interactions (ad impressions/clicks) and diagnostics. In the EEA/UK, consent is requested first through Google's UMP
+  form. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and
+  <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from partner sites</a>.
+  You can reset or delete your advertising ID in Android settings (Settings → Google → Ads). After buying ad removal or Pro, the app no longer
+  requests ads.</p>
+
+  <h2 class="en">4. In-app purchases — Google Play</h2>
+  <p class="en">The app offers <code>remove_ads</code> (one-time), <code>pro_lifetime</code> (one-time) and <code>pro_yearly</code> (yearly
+  subscription, 7-day free trial where offered for first subscribers). Payment details are handled by Google and never received or stored by
+  SubTrack. Only the purchase flag and subscription expiry are kept on the device; purchases can be restored through your Google account after
+  reinstalling. Subscriptions can be cancelled in Play Store → Profile → Payments &amp; subscriptions → Subscriptions, and Pro remains active
+  until the end of the paid period. Play reminds you before a free trial ends; cancelling before it ends avoids the charge. Refunds follow
+  Google Play policy.</p>
+
+  <h2 class="en">5. Permissions</h2>
+  <ul class="en">
+    <li><b>INTERNET</b> — only for ads (AdMob) and checking in-app purchases, never for ledger calculations.</li>
+    <li><b>POST_NOTIFICATIONS</b> — only to show Pro renewal reminders, and only after you allow it.</li>
+    <li><b>RECEIVE_BOOT_COMPLETED</b> — only to re-arm scheduled reminders after a reboot.</li>
+    <li>Permissions merged by Google's ads SDK (network state, advertising ID, app set) are used by that SDK.</li>
+    <li>No storage, camera, contacts, location or bank-account access is requested.</li>
+  </ul>
+
+  <h2 class="en">6. Not a financial service — no bank linking</h2>
+  <p class="en">SubTrack is a manual subscription and fixed-bill ledger. It does not link bank or card accounts, move money, process payments,
+  offer loans, credit scoring, investment or crypto services, or broker insurance, and it does not cancel subscriptions for you. Amounts, rates
+  and renewal dates are user-entered. Exchange rates are fixed reference values that are not updated automatically and can be edited by you.
+  Check actual charges with each provider.</p>
+
+  <h2 class="en">7. Retention and deletion</h2>
+  <ul class="en">
+    <li>Subscriptions and settings can be cleared in Settings → "Reset subscription data", by clearing the app's data in Android settings, or by uninstalling the app.</li>
+    <li>Uninstalling the app deletes all data stored on the device and all scheduled reminders. Purchase records remain with Google.</li>
+  </ul>
+
+  <h2 class="en">8. Children</h2>
+  <p class="en">SubTrack is not directed to children and does not knowingly collect personal information from children. It is intended for users aged 18 and over.</p>
+
+  <h2 class="en">9. International transfers</h2>
+  <p class="en">Ledger data is never transferred internationally. Ad- and billing-related information may be processed through Google's global infrastructure under Google's policies.</p>
+
+  <h2 class="en">10. Changes</h2>
+  <p class="en">If this policy changes, the updated version will be posted on this page with a new effective date. Material changes will also be noted in the app's release notes.</p>
+
+  <h2 class="en">11. Contact</h2>
+  <p class="en">7004E · <a href="mailto:id7004e@gmail.com">id7004e@gmail.com</a></p>
+</main>
+</body>
+</html>
